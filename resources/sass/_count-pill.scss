@@ -1,0 +1,19 @@
+// Contador em pílula (menu do topo, menu lateral, sino, filtros, abas): o número centralizado na horizontal e na vertical.
+// Altura fixa + flex centralizado + line-height 1; nunca padding vertical (era ele, somado à altura de linha herdada, que tirava o número do centro).
+// Com a Mulish e line-height 1, o centro dos algarismos fica a ~0,3 px do centro da pílula.
+@mixin count-pill($height: 18px, $pad: 6px, $size: .66rem) {
+    align-items: center;
+    box-sizing: border-box;
+    display: inline-flex;
+    font-size: $size;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    height: $height;
+    justify-content: center;
+    line-height: 1;
+    min-width: $height;
+    padding: 0 $pad;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}

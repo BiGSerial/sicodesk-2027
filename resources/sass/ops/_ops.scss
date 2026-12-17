@@ -1,0 +1,1039 @@
+// Listas operacionais (docs/PADRAO_LISTAS_OPERACIONAIS.md): a mesma linguagem visual das dashboards (hero, painéis, tokens `--mp-*`),
+// pensada para trabalhar em cima de linhas. Wrapper obrigatório: `<div class="closure-dash my-panel ops-list">`.
+// Cor só por tom semântico (`tone-green|blue|amber|red|teal|muted`, definidos em closure/_tones.scss). Nada de CSS por tela.
+
+.ops-list {
+    [x-cloak] { display: none !important; }
+
+    // ---------- Hero ----------
+    .ops-hero-side {
+        align-items: flex-end;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ops-hero-updated {
+        color: var(--ops-on-dark-muted);
+        font-size: .8rem;
+    }
+
+    .ops-hero-updated strong { color: var(--ops-surface); }
+
+    // ---------- Barra de ferramentas (busca, segmentado, atalhos, filtros) ----------
+    .ops-toolbar {
+        background: var(--ops-surface);
+        border: 1px solid var(--ops-line);
+        border-radius: 12px;
+        box-shadow: var(--ops-shadow-card);
+        margin-bottom: 14px;
+        padding: 14px var(--ops-edge);
+    }
+
+    .ops-toolbar-row {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .ops-toolbar-row + .ops-toolbar-row {
+        border-top: 1px dashed var(--ops-line);
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+
+    .ops-toolbar-spacer { flex: 1 1 auto; }
+
+    .ops-toolbar-label {
+        color: var(--ops-muted);
+        font-size: .68rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    .ops-search {
+        align-items: center;
+        display: flex;
+        flex: 1 1 280px;
+        gap: 6px;
+        max-width: 420px;
+        position: relative;
+
+        .form-control { padding-left: 32px; }
+    }
+
+    .ops-date-input { flex: 0 0 auto; width: 150px; }
+
+    .ops-search-icon {
+        color: var(--ops-muted);
+        left: 11px;
+        pointer-events: none;
+        position: absolute;
+    }
+
+    .ops-segmented {
+        background: var(--ops-surface-segment);
+        border-radius: 999px;
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+    }
+
+    .ops-segmented-item {
+        border-radius: 999px;
+        color: var(--ops-muted);
+        cursor: pointer;
+        font-size: .78rem;
+        font-weight: 700;
+        margin: 0;
+        padding: 5px 14px;
+        transition: background .15s, color .15s;
+        user-select: none;
+    }
+
+    .ops-segmented-item:hover { color: var(--ops-ink); }
+
+    // Item como link ou botão (navegação entre filas, situação): sem cara de botão do navegador; ativo por `.is-active`.
+    a.ops-segmented-item,
+    button.ops-segmented-item {
+        align-items: center;
+        background: none;
+        border: 0;
+        display: inline-flex;
+        gap: 6px;
+        text-decoration: none;
+    }
+
+    .ops-segmented-item.is-active,
+    .ops-segmented .btn-check:checked + .ops-segmented-item {
+        background: var(--ops-accent-gradient);
+        box-shadow: 0 4px 10px var(--ops-accent-glow);
+        color: var(--ops-surface);
+    }
+
+    // Contador dentro do item do segmentado (ex.: obras por fila): neutro; claro sobre o item ativo.
+    .ops-segmented-count {
+        background: var(--ops-surface);
+        border-radius: 999px;
+        color: var(--ops-ink);
+        font-size: .7rem;
+        font-weight: 800;
+        line-height: 1.5;
+        min-width: 22px;
+        padding: 0 7px;
+        text-align: center;
+    }
+
+    .ops-segmented-item.is-active .ops-segmented-count {
+        background: var(--ops-on-accent-soft);
+        color: inherit;
+    }
+
+    .ops-segmented .btn-check:focus-visible + .ops-segmented-item { outline: 2px solid var(--ops-accent); outline-offset: 2px; }
+
+    .ops-toggle {
+        align-items: center;
+        background: var(--ops-surface);
+        border: 1px solid var(--ops-line);
+        border-radius: 999px;
+        color: var(--ops-ink);
+        display: inline-flex;
+        font-size: .78rem;
+        font-weight: 700;
+        gap: 6px;
+        padding: 5px 13px;
+        transition: background .15s, border-color .15s, color .15s;
+
+        &:hover { border-color: var(--ops-accent); }
+
+        &.is-on {
+            background: var(--ops-accent-soft);
+            border-color: var(--ops-accent);
+            color: var(--ops-accent-ink);
+        }
+
+        &.is-on::before {
+            background: var(--ops-accent);
+            border-radius: 50%;
+            content: '';
+            height: 8px;
+            width: 8px;
+        }
+    }
+
+    // ---------- Filtros ----------
+    .ops-filters {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ops-filter-btn {
+        align-items: center;
+        background: var(--ops-surface);
+        border: 1px solid var(--ops-line);
+        border-radius: 999px;
+        color: var(--ops-ink);
+        display: inline-flex;
+        font-size: .78rem;
+        font-weight: 700;
+        gap: 4px;
+        padding: 5px 8px 5px 13px;
+        transition: background .15s, border-color .15s;
+
+        &:hover { border-color: var(--ops-accent); }
+
+        &.is-active {
+            background: var(--ops-accent-soft);
+            border-color: var(--ops-accent);
+            color: var(--ops-accent-ink);
+        }
+    }
+
+    .ops-filter-count {
+        @include count-pill(18px, 6px, .68rem);
+        background: var(--ops-accent);
+        border-radius: 999px;
+        color: var(--ops-surface);
+    }
+
+    .ops-filter .dropdown-menu { min-width: 270px; }
+
+    .ops-filter-list {
+        max-height: 260px;
+        overflow-y: auto;
+
+        .dropdown-item {
+            font-size: .85rem;
+            padding: 4px 8px;
+        }
+    }
+
+    .ops-chips {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .ops-chip {
+        align-items: center;
+        background: var(--ops-surface-chip);
+        border: 1px solid var(--ops-line);
+        border-radius: 999px;
+        color: var(--ops-ink);
+        display: inline-flex;
+        font-size: .75rem;
+        font-weight: 600;
+        gap: 4px;
+        padding: 2px 6px 2px 10px;
+
+        .btn-close { font-size: .55rem; }
+    }
+
+    .ops-chips-clear {
+        background: none;
+        border: 0;
+        color: var(--ops-muted);
+        font-size: .75rem;
+        font-weight: 700;
+        padding: 0 4px;
+
+        &:hover { color: var(--ops-danger-ink); }
+    }
+
+    // ---------- Selos, datas e valores (iguais em toda lista) ----------
+    .ops-badge {
+        align-items: center;
+        background: var(--tone-soft);
+        border-radius: 999px;
+        color: var(--tone);
+        display: inline-flex;
+        font-size: .72rem;
+        font-weight: 800;
+        gap: 4px;
+        letter-spacing: .02em;
+        line-height: 1;
+        min-height: 22px;
+        padding: 0 10px;
+        white-space: nowrap;
+    }
+
+    .ops-badge--sm {
+        font-size: .66rem;
+        min-height: 18px;
+        padding: 0 7px;
+    }
+
+    .ops-badge--mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: .7rem;
+        letter-spacing: 0;
+    }
+
+    // Selo em duas linhas (ex.: prazo real do Desenho): a data em cima e os dias embaixo, na cor do tom.
+    .ops-badge--stack {
+        border-radius: 12px;
+        flex-direction: column;
+        gap: 2px;
+        line-height: 1.15;
+        padding: 5px 12px;
+    }
+
+    .ops-badge-day { font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .ops-badge-sub { font-size: .66rem; font-weight: 700; opacity: .85; }
+
+    .ops-date {
+        align-items: center;
+        border-radius: 8px;
+        color: var(--ops-ink);
+        display: inline-flex;
+        flex-direction: column;
+        font-variant-numeric: tabular-nums;
+        font-size: .8rem;
+        font-weight: 600;
+        line-height: 1.2;
+        padding: 3px 5px;
+        white-space: nowrap;
+
+        &.is-alert {
+            background: var(--tone-soft);
+            color: var(--tone);
+            font-weight: 800;
+        }
+    }
+
+    .ops-date-time {
+        font-size: .68rem;
+        font-weight: 600;
+        opacity: .7;
+    }
+
+    .ops-money {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        white-space: nowrap;
+
+        &[class*='tone-'] { color: var(--tone); }
+    }
+
+    .ops-empty { color: var(--ops-faint); }
+
+    .ops-sub {
+        color: var(--ops-muted);
+        display: block;
+        font-size: .7rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .ops-cell-stack {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .ops-cell-stack.is-center { align-items: center; }
+    .ops-cell-stack.is-end { align-items: flex-end; }
+
+    // Carimbo de tempos do acompanhamento (<x-ops.times>): linhas "rótulo · N dias", o valor na cor da faixa.
+    .ops-times {
+        background: var(--ops-surface);
+        border: 1px solid var(--ops-line);
+        border-radius: 8px;
+        display: inline-grid;
+        gap: 2px;
+        min-width: 128px;
+        padding: 3px;
+    }
+
+    .ops-times-row {
+        align-items: center;
+        border-radius: 5px;
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        line-height: 1.2;
+        padding: 2px 6px;
+        white-space: nowrap;
+    }
+
+    .ops-times-label { color: var(--ops-muted); font-size: .66rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+
+    .ops-times-value { color: var(--ops-ink); font-size: .78rem; font-variant-numeric: tabular-nums; font-weight: 800; }
+
+    .ops-times-row:not(.tone-muted) { background: var(--tone-soft); }
+    .ops-times-row:not(.tone-muted) .ops-times-value { color: var(--tone); }
+
+    // Nota com D5: o número fica dentro do selo (azul = 1º ciclo, verde = 2º ciclo, cinza = já despachada).
+    .ops-note-badge {
+        font-size: .9rem;
+        gap: 5px;
+        min-height: 26px;
+        padding: 0 11px;
+
+        strong { font-size: .68rem; opacity: .8; }
+    }
+
+    // Nota com D5: o mesmo selo em toda lista que tenha D5.
+    .ops-note {
+        align-items: center;
+        display: inline-flex;
+        font-size: .95rem;
+        font-weight: 800;
+        gap: 6px;
+        line-height: 1.15;
+    }
+
+    // Linha pequena colada ao número da nota (ex.: rubrica): sem o respiro da altura de linha herdada.
+    .ops-note-sub { line-height: 1.1; margin-top: -2px; }
+
+    // ---------- Tabela ----------
+    .ops-table-wrap {
+        overflow-x: auto;
+        scrollbar-color: var(--ops-scroll-thumb) var(--ops-scroll-track);
+        scrollbar-width: thin;
+    }
+
+    // Cabeçalho fixo em toda lista de página (`.ops-list.my-panel`; os modais `.ops-list` sem `my-panel` ficam de fora): o `thead` gruda
+    // logo abaixo da barra do topo (`--ops-sticky-top`) enquanto a página rola. Para isso nenhum ancestral pode ser contêiner de rolagem: o painel corta com
+    // `overflow: clip` e o wrapper só rola na horizontal (`.is-scrolling`, ligado por resources/js/ops/table-fit.js) quando as colunas
+    // não cabem na largura.
+    &.my-panel {
+        --ops-sticky-top: 60px;
+
+        .mp-panel { overflow: clip; }
+
+        .ops-table-wrap { overflow-x: visible; }
+        .ops-table-wrap.is-scrolling { overflow-x: auto; }
+
+        .ops-table thead th { top: var(--ops-sticky-top); }
+
+        // Com rolagem lateral o wrapper vira o contêiner de rolagem e o sticky não gruda mais na página: o cabeçalho fica no topo da
+        // tabela e é deslocado por resources/js/ops/sticky-head.js (`--ops-head-shift`) para ficar sob a barra do topo durante a rolagem.
+        .ops-table-wrap.is-scrolling .ops-table thead th {
+            top: 0;
+            transform: translateY(var(--ops-head-shift, 0));
+        }
+    }
+
+    .ops-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 0;
+        table-layout: fixed;
+        width: 100%;
+
+        thead th {
+            background: var(--ops-surface-soft);
+            border-bottom: 2px solid var(--ops-line);
+            color: var(--ops-muted);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .05em;
+            padding: 10px 6px;
+            position: sticky;
+            text-align: center;
+            text-transform: uppercase;
+            top: 0;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        td {
+            background-color: transparent;
+            border-bottom: 1px solid var(--ops-line-soft);
+            font-size: .86rem;
+            height: var(--ops-row-h);
+            padding: 8px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        td:first-child,
+        th:first-child { padding-left: var(--ops-edge); }
+
+        td:last-child,
+        th:last-child { padding-right: var(--ops-edge); }
+
+        tbody tr { transition: background .12s; }
+        tbody tr:not([class*='ops-row-']):hover { background: var(--ops-hover); }
+        tbody tr[class*='ops-row-']:hover { filter: brightness(.97); }
+
+        tfoot td {
+            background: var(--ops-surface-soft);
+            border-top: 2px solid var(--ops-line);
+            font-weight: 800;
+            height: auto;
+        }
+
+        // Nome comprido (responsável, empresa) corta com reticências em vez de vazar para a coluna ao lado.
+        .ops-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+        .is-left { text-align: left; }
+        .is-right { text-align: right; }
+    }
+
+    // Cor da linha (RowState): barra de acento à esquerda + fundo suave. O significado é fixo e vem da legenda.
+    .ops-table tbody tr[class*='ops-row-'] td:first-child { box-shadow: inset 5px 0 0 var(--row-accent); }
+    .ops-row-assigned { --row-accent: var(--ops-row-assigned); background: var(--ops-row-assigned-bg); }
+    .ops-row-stack    { --row-accent: var(--ops-row-stack); background: var(--ops-row-stack-bg); }
+    .ops-row-done     { --row-accent: var(--ops-row-done); background: var(--ops-row-done-bg); }
+    .ops-row-late     { --row-accent: var(--ops-row-late); background: var(--ops-row-late-bg); }
+
+    .ops-row-swatch {
+        border-radius: 4px;
+        box-shadow: inset 4px 0 0 var(--row-accent, var(--ops-row-free-swatch));
+        display: inline-block;
+        flex: 0 0 22px;
+        height: 22px;
+        width: 22px;
+    }
+
+    .ops-row-swatch.ops-row-free { background: var(--ops-surface); border: 1px solid var(--ops-line); }
+
+    .ops-legend { .dropdown-menu { min-width: 300px; } }
+
+    .ops-legend-title {
+        color: var(--ops-muted);
+        font-size: .68rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+
+    .ops-legend-row {
+        align-items: center;
+        display: flex;
+        font-size: .82rem;
+        gap: 10px;
+        line-height: 1.25;
+        margin-bottom: 8px;
+
+        small { color: var(--ops-muted); }
+    }
+
+    // Ação de linha: botão compacto, nunca ícone solto.
+    .ops-action {
+        align-items: center;
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: .76rem;
+        font-weight: 800;
+        gap: 4px;
+        padding: 4px 12px;
+        white-space: nowrap;
+    }
+
+    // ---------- Grupo de ações que se expande no hover (<div class="ops-actions"> + <x-ops.act>) ----------
+    // Padrão: a principal com ícone + nome, as demais só ícone. Hover/foco num botão: ele abre o nome, os outros recolhem.
+    // Grupo unido (button group): botões colados, só as pontas de fora arredondadas.
+    .ops-actions {
+        align-items: stretch;
+        border-radius: 999px;
+        display: inline-flex;
+        gap: 0;
+
+        > .ops-act { border-radius: 0; position: relative; }
+        > .ops-act + .ops-act { margin-left: -1px; }
+        > .ops-act:first-child { border-bottom-left-radius: 999px; border-top-left-radius: 999px; }
+        > .ops-act:last-child { border-bottom-right-radius: 999px; border-top-right-radius: 999px; }
+        > .ops-act:hover,
+        > .ops-act:focus-visible { z-index: 1; }
+    }
+
+    .ops-act {
+        align-items: center;
+        display: inline-flex;
+        font-size: .76rem;
+        font-weight: 800;
+        gap: 0;
+        justify-content: center;
+        min-height: 30px;
+        min-width: 30px;
+        padding: 4px 9px;
+        transition: padding .2s ease, gap .2s ease;
+        white-space: nowrap;
+    }
+
+    .ops-act-label {
+        display: inline-block;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-width .22s ease, opacity .18s ease;
+        vertical-align: middle;
+    }
+
+    .ops-act-badge {
+        border-radius: 999px;
+        font-size: .68rem;
+        line-height: 1.3;
+        margin-left: 4px;
+        padding: 0 5px;
+        background: var(--ops-on-accent-soft);
+    }
+
+    // Estado aberto: a principal sem hover no grupo; ou o botão sob o mouse/foco.
+    .ops-act.is-primary,
+    .ops-actions:hover .ops-act:hover,
+    .ops-actions .ops-act:focus-visible {
+        gap: 5px;
+        padding: 4px 12px;
+
+        .ops-act-label { max-width: 12rem; opacity: 1; }
+    }
+
+    // Com o mouse no grupo, quem não está sob o cursor recolhe (inclusive a principal).
+    .ops-actions:hover .ops-act:not(:hover),
+    .ops-actions:has(.ops-act:focus-visible):not(:hover) .ops-act:not(:focus-visible) {
+        gap: 0;
+        padding: 4px 9px;
+
+        .ops-act-label { max-width: 0; opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ops-act,
+        .ops-act-label { transition: none; }
+    }
+
+    // ---------- Paginação ----------
+    .ops-pager {
+        align-items: center;
+        border-top: 1px solid var(--ops-line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        justify-content: space-between;
+        padding: 10px var(--ops-edge);
+
+        .pagination { margin: 0; }
+    }
+
+    .ops-pager-info {
+        align-items: center;
+        color: var(--ops-muted);
+        display: flex;
+        font-size: .8rem;
+        gap: 10px;
+
+        strong { color: var(--ops-ink); }
+    }
+
+    .ops-pager-size { margin: 0; }
+
+    // ---------- Seleção em lote ----------
+    .ops-selection {
+        align-items: center;
+        background: var(--ops-bar-bg);
+        border-radius: 14px;
+        bottom: 18px;
+        box-shadow: var(--ops-shadow-bar);
+        color: var(--ops-surface-soft);
+        display: flex;
+        gap: 14px;
+        left: 50%;
+        padding: 10px 14px 10px 18px;
+        position: fixed;
+        transform: translateX(-50%);
+        z-index: 1040;
+    }
+
+    .ops-selection-count { font-size: .88rem; }
+    .ops-selection-count strong { font-size: 1.1rem; }
+    .ops-selection-actions { display: flex; gap: 8px; }
+
+    .ops-selection-clear {
+        background: var(--ops-glass-fill);
+        border: 0;
+        border-radius: 50%;
+        color: var(--ops-surface);
+        height: 30px;
+        width: 30px;
+
+        &:hover { background: var(--ops-glass-hover); }
+    }
+
+    // ---------- Carregando / vazio ----------
+    .ops-skeleton { padding: 8px var(--ops-edge) 14px; }
+
+    .ops-skeleton-row {
+        align-items: center;
+        border-bottom: 1px solid var(--ops-line-soft);
+        display: flex;
+        gap: 18px;
+        height: var(--ops-row-h);
+    }
+
+    .ops-skeleton-cell {
+        animation: ops-shimmer 1.2s ease-in-out infinite;
+        background: linear-gradient(90deg, var(--ops-skel-a) 25%, var(--ops-skel-b) 50%, var(--ops-skel-a) 75%);
+        background-size: 200% 100%;
+        border-radius: 6px;
+        flex: 1 1 0;
+        height: 14px;
+        max-width: var(--w);
+    }
+
+    @keyframes ops-shimmer {
+        from { background-position: 200% 0; }
+        to { background-position: -200% 0; }
+    }
+
+    // ---------- Lista de CONTROLE (docs/PADRAO_LISTAS_OPERACIONAIS.md §10) ----------
+    // Mesma base visual, mas inconfundível com a lista operacional: hero índigo, selo "Lista de controle", painel de
+    // situação em cima e linhas SEM fundo de situação (cor de linha é só da lista operacional). Prioridade = barra e texto vermelhos.
+    &.ops-control .mp-hero {
+        background: var(--ops-hero-bg-control);
+    }
+
+    &.ops-control .mp-eyebrow { color: var(--ops-eyebrow-control); }
+
+    .ops-mode-pill {
+        align-items: center;
+        background: var(--ops-glass);
+        border: 1px solid var(--ops-glass-border);
+        border-radius: 999px;
+        color: var(--ops-surface);
+        display: inline-flex;
+        font-size: .72rem;
+        font-weight: 800;
+        gap: 5px;
+        letter-spacing: .05em;
+        padding: 4px 11px;
+        text-transform: uppercase;
+    }
+
+    .ops-stats {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        margin-bottom: 14px;
+    }
+
+    .ops-stat {
+        align-items: center;
+        background: var(--ops-surface);
+        border: 1px solid var(--ops-line);
+        border-left: 4px solid var(--tone);
+        border-radius: 10px;
+        color: var(--ops-ink);
+        display: grid;
+        gap: 0 10px;
+        grid-template-areas: 'icon value' 'icon label';
+        grid-template-columns: auto 1fr;
+        padding: 9px 14px;
+        text-align: left;
+        transition: box-shadow .15s, background .15s;
+
+        &:not(:disabled):hover { box-shadow: var(--ops-shadow-card); }
+        &:disabled { cursor: default; opacity: 1; }
+
+        &.is-active {
+            background: var(--tone-soft);
+            border-color: var(--tone);
+            box-shadow: 0 0 0 1px var(--tone) inset;
+        }
+    }
+
+    .ops-stat-icon { color: var(--tone); font-size: 1.4rem; grid-area: icon; }
+    .ops-stat-value { font-size: 1.25rem; font-variant-numeric: tabular-nums; font-weight: 800; grid-area: value; line-height: 1.1; }
+    .ops-stat-label { color: var(--ops-muted); font-size: .72rem; font-weight: 700; grid-area: label; letter-spacing: .03em; text-transform: uppercase; }
+
+    .ops-table tbody tr.ops-row-priority td:first-child { box-shadow: inset 5px 0 0 var(--ops-row-priority); }
+    .ops-table tbody tr.ops-row-priority { background: var(--ops-row-priority-bg); }
+    // Controles: a finalizada que aguarda o SAP (verde) ou com SAP pendente (vermelha) mantém essa cor mesmo prioritária (a barra de prioridade fica).
+    .ops-table tbody tr.ops-row-priority.ops-row-done { background: var(--ops-row-done-bg); }
+    .ops-table tbody tr.ops-row-priority.ops-row-late { background: var(--ops-row-late-bg); }
+
+    // Elemento clicável que não é botão/link (selo, número de PEP): cursor de mão, sem style inline.
+    .ops-clickable { cursor: pointer; }
+
+    // Menu de ações da linha: o dropdown não pode ser cortado pela rolagem da tabela.
+    .ops-row-actions { position: inherit; }
+
+    .ops-row-menu { border-radius: 8px; padding: 2px 8px; }
+
+    // Pessoa: iniciais em círculo + nome/e-mail em duas linhas (lista de usuários da parceira).
+    .ops-person {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .ops-avatar {
+        align-items: center;
+        background: var(--ops-accent-soft);
+        border-radius: 50%;
+        color: var(--ops-accent-ink);
+        display: inline-flex;
+        flex: 0 0 var(--ops-avatar-size);
+        font-size: .78rem;
+        font-weight: 800;
+        height: var(--ops-avatar-size);
+        justify-content: center;
+        width: var(--ops-avatar-size);
+    }
+
+    .ops-person-name { color: var(--ops-ink); font-weight: 700; line-height: 1.2; }
+
+    .ops-person-sub { color: var(--ops-muted); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .ops-mass-menu { min-width: 340px; padding: 6px; }
+
+    .ops-mass-menu .dropdown-item {
+        align-items: flex-start;
+        border-radius: 8px;
+        display: flex;
+        gap: 10px;
+        white-space: normal;
+
+        > i { font-size: 1.15rem; margin-top: 2px; }
+        strong { display: block; font-size: .86rem; }
+        small { color: var(--ops-muted); display: block; font-size: .72rem; line-height: 1.3; }
+    }
+
+    .ops-mass-force {
+        color: var(--ops-muted);
+        display: block;
+        font-size: .75rem;
+        padding: 0 12px 6px 40px;
+    }
+
+    @media (max-width: 767.98px) {
+        .ops-search { max-width: none; }
+        .ops-selection { left: 12px; right: 12px; transform: none; }
+    }
+
+    // ---------- Aviso de contexto (ex.: depósito bloqueado) e painel lateral ----------
+    .ops-notice {
+        align-items: center;
+        background: var(--ops-notice-bg);
+        border: 1px solid var(--ops-line);
+        border-radius: var(--ops-radius);
+        display: flex;
+        flex-wrap: wrap;
+        font-size: .84rem;
+        gap: 6px 12px;
+        margin-bottom: 14px;
+        padding: 10px var(--ops-edge);
+
+        > i { font-size: 1.2rem; }
+        > div { flex: 1 1 320px; }
+    }
+
+    .ops-notice--danger {
+        background: var(--ops-notice-danger-bg);
+        border-color: var(--ops-notice-danger-border);
+        color: var(--ops-danger-ink);
+    }
+
+    // Quando o aviso está dentro do painel (faixa "selecionar todas"), alinha com o respiro da tabela.
+    .mp-panel > .ops-notice { border-left: 0; border-radius: 0; border-right: 0; justify-content: center; margin-bottom: 0; }
+
+    .ops-panel-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .ops-sort { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; padding: 0; text-transform: inherit; white-space: nowrap; }
+    .ops-sort i { opacity: .6; }
+
+    .ops-priority-flag { color: var(--ops-priority-flag); }
+
+    .ops-buttons { align-items: center; display: inline-flex; gap: 6px; }
+
+    // Lista de selos (Ordens de uma transferência, Ordens marcadas) e linha de detalhe que se abre sob a linha da tabela.
+    .ops-chip-list { align-items: center; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ops-table tr.ops-row-detail > td { background: var(--ops-notice-bg); }
+
+    .ops-drawer-backdrop { background: var(--ops-overlay); inset: 0; position: fixed; z-index: 1040; }
+
+    .ops-drawer {
+        background: var(--ops-surface);
+        bottom: 0;
+        box-shadow: var(--ops-shadow-drawer);
+        overflow-y: auto;
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: min(420px, 100%);
+        z-index: 1050;
+    }
+
+    // ---------- Página de configurações ----------
+    .ops-settings { display: grid; gap: 14px; margin-bottom: 14px; }
+    .ops-settings-types.is-off { opacity: .55; }
+    .ops-settings-list { display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); max-height: 340px; overflow-y: auto; }
+    .ops-settings-item { align-items: center; border: 1px solid var(--ops-line); border-radius: 8px; cursor: pointer; display: flex; gap: 8px; margin: 0; padding: 6px 10px; }
+    .ops-settings-item:hover { background: var(--ops-hover); }
+    .ops-settings-item.is-taken { cursor: not-allowed; opacity: .6; }
+    .ops-settings-actions { display: flex; justify-content: flex-end; padding-bottom: 18px; }
+
+    // Cartões de status do mapa das caixas: título numa linha, números lado a lado, destaque quando marcado.
+    .ops-status-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); max-height: 420px; overflow-y: auto; padding: 2px; }
+    .ops-status-card { background: var(--ops-surface); border: 1px solid var(--ops-line); border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; margin: 0; min-width: 0; padding: 12px 14px; transition: border-color .15s, box-shadow .15s, background .15s; }
+    .ops-status-card:hover { background: var(--ops-hover); border-color: var(--ops-accent-border); }
+    .ops-status-card:has(input:checked) { background: var(--ops-accent-soft-weak); border-color: var(--ops-accent); box-shadow: 0 0 0 1px var(--ops-accent); }
+    .ops-status-card.is-taken { background: var(--ops-surface-soft); cursor: not-allowed; opacity: .7; }
+    .ops-status-card-head { align-items: center; display: flex; gap: 10px; min-width: 0; }
+    .ops-status-card-name { color: var(--ops-ink); flex: 1 1 auto; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ops-status-card-numbers { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+    .ops-status-card-metric { display: flex; flex-direction: column; line-height: 1.2; }
+    .ops-status-card-metric strong { color: var(--ops-accent-ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .ops-status-card-metric small { color: var(--ops-muted); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
+    .ops-status-card-metric.is-total strong { color: var(--ops-muted); font-weight: 600; }
+
+    // Matriz de volumetria do painel analítico (usuário × tipo × status): números clicáveis que filtram a lista.
+    .ops-matrix-cell { background: transparent; border: 0; border-radius: 6px; color: var(--ops-ink); font-variant-numeric: tabular-nums; font-weight: 700; min-width: 34px; padding: 3px 6px; }
+    .ops-matrix-cell:hover:not(:disabled) { background: var(--ops-accent-soft); }
+    .ops-matrix-cell.is-active { background: var(--ops-accent-strong); color: var(--ops-on-dark); }
+    .ops-matrix-cell:disabled { color: var(--ops-faint); cursor: default; }
+    .ops-type-chip { background: var(--k, var(--ops-muted)); border: 0; border-radius: 4px; color: var(--ops-on-dark); font-size: .72rem; font-weight: 800; min-width: 30px; padding: 2px 6px; }
+    .ops-type-chip:disabled { cursor: default; opacity: .3; }
+    .ops-type-chip.is-active { box-shadow: 0 0 0 2px var(--ops-ink); }
+    .ops-matrix-total td { background: var(--ops-surface-soft); border-top: 2px solid var(--ops-line); font-weight: 800; }
+
+    // Comparador mensal: valor do mês de referência em destaque e variação com seta (cor = veredito, não a direção do número).
+    .ops-compare-ref { font-weight: 800; }
+    .ops-compare-partial { color: var(--ops-muted); font-style: italic; }
+    .ops-delta { align-items: center; display: inline-flex; font-size: .78rem; font-variant-numeric: tabular-nums; font-weight: 700; gap: 3px; }
+    .ops-delta.tone-green { color: var(--ops-row-done); }
+    .ops-delta.tone-red { color: var(--ops-row-late); }
+    .ops-delta.tone-blue, .ops-delta.tone-muted { color: var(--ops-muted); }
+
+    .ops-notice--warn { background: var(--ops-warn-bg); border-color: var(--ops-warn-border); color: var(--ops-warn-ink); }
+    .ops-menu-btn { border-radius: 8px; line-height: 1; padding: 4px 8px; }
+    .ops-bulk-menu { min-width: 300px; padding: 6px; }
+    .ops-bulk-menu .dropdown-item { align-items: flex-start; border-radius: 8px; display: flex; gap: 10px; padding: 8px 10px; white-space: normal; }
+    .ops-bulk-menu .dropdown-item i { font-size: 1.1rem; margin-top: 2px; }
+    .ops-bulk-menu .dropdown-item small { color: var(--ops-muted); display: block; font-size: .72rem; font-weight: 600; }
+    .min-w-0 { min-width: 0; }
+}
+
+// A tabela espera o primeiro ajuste de largura das colunas (resources/js/ops/table-fit.js); se o JS falhar, aparece depois de 0,8 s.
+html:not(.ops-fit-ready) .ops-list .ops-table {
+    animation: ops-fit-reveal 0s linear .8s forwards;
+    opacity: 0;
+}
+
+@keyframes ops-fit-reveal { to { opacity: 1; } }
+
+// Ícone de cópia (<x-ops.copy>), em qualquer tela: só ele copia; número e selos abrem os detalhes. Tokens em `.ops-copy` (_tokens.scss).
+.ops-copy {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--ops-faint);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: .85rem;
+    height: 22px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    transition: color .15s ease, background-color .15s ease;
+    vertical-align: middle;
+    width: 22px;
+
+    &:hover,
+    &:focus-visible { background: var(--ops-accent-soft); color: var(--ops-accent-ink); outline: none; }
+
+    &.is-copied { color: var(--ops-accent-strong); }
+}
+
+// Número/selo da nota + ícone de cópia na mesma linha (<x-ops.note>): ícone antes do número, célula alinhada à esquerda
+// (selos de larguras diferentes centralizados ficavam em zigue-zague); os selos extras (prioridade, RI, demandas) seguem a mesma borda.
+.ops-note-line {
+    align-items: center;
+    display: inline-flex;
+    gap: 4px;
+}
+
+.ops-cell-stack.ops-note-cell {
+    align-items: flex-start;
+    text-align: left;
+}
+
+// Etiqueta do informe em duas linhas (<x-ops.informe-tag>), fora do escopo `.ops-list`: o componente também aparece em painéis e
+// relatórios (ex.: D5 aguardando resolução, Consulta de nota). Os tokens estão no próprio `.ops-informe-tag` (_tokens.scss).
+// tipo + escopo coloridos em cima; número embaixo, em branco.
+.ops-informe-tag {
+    background: var(--ops-surface);
+    border: 1px solid var(--ops-line);
+    border-radius: 8px;
+    display: inline-flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.ops-informe-tag-head {
+    display: flex;
+}
+
+.ops-informe-tag-seg {
+    flex: 1 1 auto;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    line-height: 1;
+    padding: 5px 9px;
+    white-space: nowrap;
+
+    &.is-final { background: var(--ops-tag-final); color: var(--ops-tag-final-ink); }
+    &.is-canceled { background: var(--ops-tag-canceled); color: var(--ops-tag-final-ink); }
+    &.is-partial,
+    &.is-connection { background: var(--ops-tag-connection); color: var(--ops-tag-connection-ink); }
+    &.is-network { background: var(--ops-tag-network); color: var(--ops-tag-network-ink); }
+    &.is-ri { background: var(--ops-tag-ri); color: var(--ops-tag-final-ink); }
+    &.is-d5 { background: var(--ops-tag-network); color: var(--ops-tag-network-ink); }
+    &.is-general { background: var(--ops-tag-general); color: var(--ops-tag-general-ink); }
+
+    // Parcial de Ligação: o escopo em amarelo claro, para não ficar tudo do mesmo amarelo do PARCIAL.
+    &.is-partial ~ &.is-connection { background: var(--ops-tag-connection-light); }
+}
+
+// Versão compacta das listas: siglas (F, P, R, L, G) e número menor.
+.ops-informe-tag.is-compact {
+    border-radius: 6px;
+
+    .ops-informe-tag-seg {
+        font-size: .62rem;
+        padding: 3px 6px;
+    }
+
+    .ops-informe-tag-id {
+        font-size: .64rem;
+        padding: 2px 6px;
+    }
+}
+
+// Carimbo tempo + previsão (<x-ops.forecast-tag>): mesma etiqueta do informe; a faixa de cima leva o tom da previsão.
+.ops-forecast-seg {
+    background: var(--ops-surface-soft);
+    color: var(--ops-muted);
+
+    &.tone-green { background: var(--ops-tag-final); color: var(--ops-tag-final-ink); }
+    &.tone-amber { background: var(--ops-tag-connection); color: var(--ops-tag-connection-ink); }
+    &.tone-red { background: var(--ops-tag-canceled); color: var(--ops-tag-final-ink); }
+}
+
+.ops-forecast-tag .ops-informe-tag-id {
+    white-space: nowrap;
+}
+
+.ops-informe-tag-id {
+    color: var(--ops-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 9px;
+}

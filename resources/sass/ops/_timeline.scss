@@ -1,0 +1,143 @@
+// Linha do tempo compacta (<ol class="ops-tl">), no desenho dos marcos da Consulta de nota, em tamanho de painel/modal:
+// marcador redondo com o ícone da situação, anel branco e contorno na cor do tom (`tone-*` de closure/_tones.scss, dentro de
+// `.closure-dash`); o traço tracejado liga SÓ um marcador ao seguinte (não corre por trás do cartão).
+// Situação: `is-active` (atribuída / em andamento) pulsa; `is-paused` brilha em âmbar; concluída fica estática.
+// Uso: detalhe da D5 (components.d5.d5details → histórico de atividades).
+.ops-tl {
+    --ops-tl-node: 28px;   // diâmetro do marcador
+    --ops-tl-top: 10px;    // distância do topo do item até o marcador
+    --ops-tl-gap: 12px;    // espaço entre um item e o próximo
+    --ops-tl-space: 4px;   // folga entre o traço e o anel do marcador
+
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 0;
+}
+
+.ops-tl-item {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: calc(var(--ops-tl-node) + 12px) minmax(0, 1fr);
+    margin-bottom: var(--ops-tl-gap);
+    position: relative;
+
+    &:last-child { margin-bottom: 0; }
+}
+
+.ops-tl-rail {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--ops-tl-top);
+    position: relative;
+}
+
+// Traço até o marcador do próximo item: começa abaixo deste marcador e termina antes do próximo.
+.ops-tl-item:not(:last-child) .ops-tl-rail::after {
+    border-left: 2px dashed var(--ops-line);
+    bottom: calc(-1 * (var(--ops-tl-gap) + var(--ops-tl-top) - var(--ops-tl-space)));
+    content: '';
+    left: 50%;
+    position: absolute;
+    top: calc(var(--ops-tl-top) + var(--ops-tl-node) + var(--ops-tl-space));
+    transform: translateX(-50%);
+}
+
+.ops-tl-node {
+    align-items: center;
+    background: var(--ops-surface);
+    border: 2px solid var(--k);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 5px var(--tone-soft);
+    color: var(--k);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: .85rem;
+    height: var(--ops-tl-node);
+    justify-content: center;
+    position: relative;
+    width: var(--ops-tl-node);
+    z-index: 1;
+
+    &.is-active { animation: ops-tl-pulse 1.7s ease-out infinite; }
+    &.is-paused { animation: ops-tl-glow 2.4s ease-in-out infinite; }
+}
+
+@keyframes ops-tl-pulse {
+    0% { box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 3px var(--k); }
+    70% { box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 11px transparent; }
+    100% { box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 3px transparent; }
+}
+
+@keyframes ops-tl-glow {
+    0%, 100% { box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 5px var(--tone-soft), 0 0 6px 1px var(--tone-soft); }
+    50% { box-shadow: 0 0 0 3px var(--ops-surface), 0 0 0 6px var(--tone-soft), 0 0 16px 5px var(--tone-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ops-tl-node.is-active,
+    .ops-tl-node.is-paused {
+        animation: none;
+    }
+}
+
+// Conteúdo padrão de um item (linha do tempo da obra na Contratação): título e data na mesma linha, texto abaixo.
+.ops-tl-body {
+    background: var(--ops-surface);
+    border: 1px solid var(--ops-line);
+    border-radius: 10px;
+    min-width: 0;
+    padding: 10px 14px;
+}
+
+.ops-tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    justify-content: space-between;
+
+    time { color: var(--ops-muted); font-size: .8rem; white-space: nowrap; }
+}
+
+.ops-tl-text {
+    font-size: .88rem;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+// Versão compacta (detalhe da D5): só o marcador menor (17 px), com anel e pulso proporcionais; o cartão é da tela.
+// A lista costuma ficar dentro de uma área com rolagem (que recorta o que passa da borda): a folga `--ops-tl-halo` em volta tem o
+// tamanho do pulso, para ele aparecer inteiro por cima, sem corte, no primeiro marcador e na lateral.
+.ops-tl.is-compact {
+    --ops-tl-node: 17px;
+    --ops-tl-top: 12px;
+    --ops-tl-space: 3px;
+    --ops-tl-halo: 9px;
+
+    padding: var(--ops-tl-halo) 0 var(--ops-tl-halo) var(--ops-tl-halo);
+
+    .ops-tl-item {
+        gap: 8px;
+        grid-template-columns: calc(var(--ops-tl-node) + 10px) minmax(0, 1fr);
+    }
+
+    .ops-tl-node {
+        border-width: 1.5px;
+        box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 3px var(--tone-soft);
+        font-size: .6rem;
+    }
+
+    .ops-tl-node.is-active { animation-name: ops-tl-pulse-sm; }
+    .ops-tl-node.is-paused { animation-name: ops-tl-glow-sm; }
+}
+
+@keyframes ops-tl-pulse-sm {
+    0% { box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 2px var(--k); }
+    70% { box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 2px transparent; }
+}
+
+@keyframes ops-tl-glow-sm {
+    0%, 100% { box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 3px var(--tone-soft), 0 0 4px 1px var(--tone-soft); }
+    50% { box-shadow: 0 0 0 2px var(--ops-surface), 0 0 0 4px var(--tone-soft), 0 0 10px 3px var(--tone-soft); }
+}

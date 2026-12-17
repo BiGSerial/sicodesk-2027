@@ -1,0 +1,49 @@
+# Ambiente de testes do SICODESK. Só escuta em 127.0.0.1. Subir: bin/teste
+name: sicodesk-teste
+
+x-app: &app
+  build: .
+  image: sicodesk-teste-app
+  restart: unless-stopped
+  env_file: .env.teste
+  volumes:
+    - arquivos:/app/storage/app
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: sicodesk
+      MARIADB_USER: sicodesk
+      MARIADB_PASSWORD: sicodesk
+      MARIADB_ROOT_PASSWORD: sicodesk
+    ports:
+      - "127.0.0.1:3317:3306"
+    volumes:
+      - banco:/var/lib/mysql
+      - ./docker/criar-banco-de-testes.sql:/docker-entrypoint-initdb.d/testes.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  app:
+    <<: *app
+    ports:
+      - "127.0.0.1:8095:8000"
+
+  worker:
+    <<: *app
+    command: php artisan queue:work --tries=3 --sleep=2
+
+  agenda:
+    <<: *app
+    command: php artisan schedule:work
+
+volumes:
+  banco:
+  arquivos:

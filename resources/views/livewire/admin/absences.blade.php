@@ -1,0 +1,10 @@
+<div class="closure-dash my-panel ops-list">
+    <x-ops.hero eyebrow="Administração" title="Ausências" subtitle="Férias e licenças saem dos dias disponíveis no relatório de desempenho e aparecem na hora de atribuir." />
+    <form class="desk-card" wire:submit="save"><div class="row g-3 align-items-end">
+        <div class="col-md-4"><label class="form-label" for="b-user">Pessoa</label><select id="b-user" class="form-select" wire:model="form.user_id"><option value="">Escolha…</option>@foreach ($people as $id => $n)<option value="{{ $id }}">{{ $n }}</option>@endforeach</select><x-desk.error field="form.user_id" /></div>
+        <div class="col-md-2"><label class="form-label" for="b-from">De</label><input id="b-from" type="date" class="form-control" wire:model="form.starts_on"><x-desk.error field="form.starts_on" /></div><div class="col-md-2"><label class="form-label" for="b-to">Até</label><input id="b-to" type="date" class="form-control" wire:model="form.ends_on"><x-desk.error field="form.ends_on" /></div>
+        <div class="col-md-2"><label class="form-label" for="b-why">Tipo</label><select id="b-why" class="form-select" wire:model="form.reason">@foreach (['Férias', 'Licença', 'Treinamento', 'Outro'] as $r)<option>{{ $r }}</option>@endforeach</select></div><div class="col-md-2"><button class="btn btn-primary w-100">Registrar</button></div></div></form>
+    <section class="mp-panel"><div class="table-responsive"><table class="table mp-table mb-0"><thead><tr><th>Pessoa</th><th>Período</th><th>Tipo</th><th></th></tr></thead><tbody>
+        @forelse ($absences as $a)<tr wire:key="ab-{{ $a->id }}"><th scope="row">{{ $a->user->name }}</th><td>{{ $a->starts_on->format('d/m/Y') }} a {{ $a->ends_on->format('d/m/Y') }}</td><td>{{ $a->reason }}</td><td class="text-end"><button class="btn btn-outline-danger btn-sm" wire:click="remove({{ $a->id }})" wire:confirm="Remover esta ausência?">Remover</button></td></tr>@empty<tr><td colspan="4" class="text-center text-muted">Nenhuma ausência registrada.</td></tr>@endforelse
+    </tbody></table></div></section>
+</div>

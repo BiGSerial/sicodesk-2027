@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Ambiente de testes do SICODESK em http://localhost:8095
+#   bin/teste          monta, sobe e prepara o banco (pode repetir: não apaga nada)
+#   bin/teste parar    para os serviços e guarda os dados
+#   bin/teste zerar    APAGA os dados de teste e começa de novo
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ ! -s .env.teste ]; then
+    cat > .env.teste <<ENV
+APP_NAME=SICODESK
+APP_ENV=staging
+APP_KEY=base64:$(openssl rand -base64 32)
+APP_DEBUG=false
+APP_URL=http://localhost:8095
+APP_LOCALE=pt_BR
+LOG_CHANNEL=stderr
+DB_CONNECTION=mariadb
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=sicodesk
+DB_USERNAME=sicodesk
+DB_PASSWORD=sicodesk
+SESSION_DRIVER=database
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+FILESYSTEM_DISK=local
+MAIL_MAILER=log
+DESK_MAIL=false
+IDENTITY_DRIVER=demo
+OIDC_ISSUER=
+OIDC_CLIENT_ID=
+OIDC_CLIENT_SECRET=
+ENV
+fi
+
+case "${1:-subir}" in
+    parar) docker compose stop; exit ;;
+    zerar)
+        read -r -p "Isto apaga todos os dados de teste (chamados, pessoas e arquivos). Digite ZERAR para continuar: " ok
+        [ "$ok" = ZERAR ] || { echo "Nada foi apagado."; exit 1; }
+        docker compose down --volumes ;;
+    subir) ;;
+    *) sed -n '2,5p' "$0"; exit 1 ;;
+esac
+
+docker compose build app
+docker compose up -d --wait db
+# As tabelas vêm antes: a fila e a agenda já nascem usando o banco.
+docker compose run --rm app php artisan migrate --seed --force
+docker compose run --rm app php artisan db:seed --class=DemoSeeder --force
+docker compose up -d
+echo "Pronto: http://localhost:8095"

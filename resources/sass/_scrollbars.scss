@@ -1,0 +1,47 @@
+// Barras de rolagem do sistema inteiro: finas, sem setas, na cor do layout (verde-petróleo sobre fundo claro). Um lugar só: quem precisa
+// de outra cor (menu lateral escuro, topo) declara a própria `scrollbar-color` e continua valendo.
+//  - Chrome/Edge: `::-webkit-scrollbar` (se o elemento declarar `scrollbar-width`/`scrollbar-color`, o navegador usa estas e ignora o
+//    pseudo-elemento; por isso as propriedades padrão ficam só para quem não tem `::-webkit-scrollbar`, o Firefox).
+//  - Firefox: `scrollbar-width: thin` + `scrollbar-color`.
+:root {
+    --app-scroll-size: 8px;
+    --app-scroll-thumb: rgba(15, 118, 110, .45);
+    --app-scroll-thumb-hover: #0f766e;
+    --app-scroll-track: rgba(226, 232, 240, .6);
+}
+
+::-webkit-scrollbar {
+    height: var(--app-scroll-size);
+    width: var(--app-scroll-size);
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--app-scroll-track);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--app-scroll-thumb);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+
+    &:hover { background-color: var(--app-scroll-thumb-hover); }
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-color: var(--app-scroll-thumb) var(--app-scroll-track);
+        scrollbar-width: thin;
+    }
+}

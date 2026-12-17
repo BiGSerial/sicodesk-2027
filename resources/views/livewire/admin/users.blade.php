@@ -1,0 +1,29 @@
+<div class="closure-dash my-panel ops-list">
+    <x-ops.hero eyebrow="Administração" title="Usuários" subtitle="Perfis e regiões de cada pessoa. A senha não fica aqui: quem autentica é a central de identidade."><button type="button" class="btn btn-light btn-sm btn-dash" wire:click="edit"><i class="ri-user-add-line" aria-hidden="true"></i> Novo usuário</button></x-ops.hero>
+    @if ($pending->isNotEmpty())
+        <section class="mp-panel mb-3"><div class="mp-panel-head"><h2 class="mp-panel-title">Acessos esperando liberação</h2></div><div class="mp-panel-body">
+            <p class="small text-muted">Entraram pela central, mas não foi possível saber quem são. Se a pessoa ainda não existe, crie o usuário antes.</p>
+            @foreach ($pending as $identity)<div class="d-flex flex-wrap align-items-center gap-2 mb-2" wire:key="p-{{ $identity->id }}"><span class="flex-grow-1"><strong>{{ $identity->name }}</strong> · {{ $identity->email ?? 'sem e-mail' }}</span>
+                <select class="form-select form-select-sm w-auto" wire:model="link.{{ $identity->id }}" aria-label="Usuário de {{ $identity->name }}"><option value="">É a pessoa…</option>@foreach ($people as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach</select>
+                <button class="btn btn-primary btn-sm" wire:click="linkIdentity({{ $identity->id }})">Vincular</button><x-desk.error :field="'link.' . $identity->id" /></div>@endforeach</div></section>
+    @endif
+    <section class="ops-toolbar"><div class="ops-toolbar-row"><x-ops.search placeholder="Nome, e-mail ou matrícula" label="Buscar usuário" wire:model.live.debounce.500ms="search" /></div></section>
+    <section class="mp-panel"><div class="ops-table-wrap"><table class="ops-table"><colgroup><col style="width:230px"><col style="width:240px"><col style="width:200px"><col style="width:90px"><col style="width:130px"><col style="width:110px"></colgroup>
+        <thead><tr><th class="is-left">Pessoa</th><th class="is-left">E-mail</th><th>Perfis</th><th>Unidades</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody>
+        @foreach ($users as $user)<tr wire:key="u-{{ $user->id }}"><td class="is-left"><strong>{{ $user->name }}</strong> @if (!$user->active)<x-ops.badge sm tone="red" label="Desativado" />@endif<div class="desk-meta">{{ $user->company ?? '—' }}{{ $user->registration ? ' · ' . $user->registration : '' }}</div></td><td class="is-left">{{ $user->email }}</td>
+            <td>@foreach ($user->roles as $role)<x-ops.badge sm tone="teal" :label="\App\Enums\Role::from($role)->label()" /> @endforeach</td><td>{{ implode(', ', $user->regions) }}@foreach ($user->teams as $team)<div><x-ops.badge sm :tone="$team->tone" :label="$team->name" /></div>@endforeach</td><td>{{ $user->last_login_at?->diffForHumans() ?? '—' }}</td><td><button class="btn btn-outline-secondary btn-sm" wire:click="edit('{{ $user->id }}')"><i class="ri-edit-line" aria-hidden="true"></i> Editar</button></td></tr>@endforeach
+    </tbody></table></div><x-ops.pager :paginator="$users" /></section>
+    @if ($editing !== null)
+        <form wire:submit="save"><x-ops.modal :title="$editing === '' ? 'Novo usuário' : 'Editar usuário'" close="close">
+            <div class="mb-3"><label class="form-label" for="u-name">Nome</label><input id="u-name" class="form-control" wire:model="form.name"><x-desk.error field="form.name" /></div>
+            <div class="mb-3"><label class="form-label" for="u-email">E-mail</label><input id="u-email" type="email" class="form-control" wire:model="form.email"><x-desk.error field="form.email" /></div>
+            <div class="row g-3 mb-3"><div class="col"><label class="form-label" for="u-reg">Matrícula</label><input id="u-reg" class="form-control" wire:model="form.registration"></div><div class="col"><label class="form-label" for="u-comp">Empresa</label><input id="u-comp" class="form-control" wire:model="form.company"></div></div>
+            <fieldset class="mb-3"><legend class="form-label">Perfis</legend>@foreach (\App\Enums\Role::cases() as $role)<div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="u-r-{{ $role->value }}" value="{{ $role->value }}" wire:model.live="form.roles"><label class="form-check-label" for="u-r-{{ $role->value }}">{{ $role->label() }}</label></div>@endforeach<x-desk.error field="form.roles" /></fieldset>
+            <fieldset class="mb-3"><legend class="form-label">Unidades que atende ou acompanha</legend>@foreach (\App\Models\Unit::names() as $key => $name)<div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="u-g-{{ $key }}" value="{{ $key }}" wire:model="form.regions"><label class="form-check-label" for="u-g-{{ $key }}">{{ $name }}</label></div>@endforeach<x-desk.error field="form.regions" /></fieldset>
+            @if (array_intersect(['agent', 'manager'], $form['roles'] ?? []))
+                <fieldset class="mb-3"><legend class="form-label">Equipes <small class="text-muted fw-normal">quem atende só assume chamado das suas equipes</small></legend>@foreach (\App\Models\Team::options() as $id => $name)<div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="u-t-{{ $id }}" value="{{ $id }}" wire:model="form.teams"><label class="form-check-label" for="u-t-{{ $id }}">{{ $name }}</label></div>@endforeach</fieldset>
+            @endif
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="u-act" wire:model="form.active"><label class="form-check-label" for="u-act">Acesso ativo</label></div>
+            <x-slot:footer><button type="button" class="btn btn-outline-secondary" wire:click="close">Fechar</button><button class="btn btn-primary"><i class="ri-save-line" aria-hidden="true"></i> Salvar</button></x-slot:footer></x-ops.modal></form>
+    @endif
+</div>

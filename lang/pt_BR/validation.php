@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'after'          => 'Informe uma data depois de :date.',
+    'after_or_equal' => 'Informe uma data a partir de :date.',
+    'array'          => 'Escolha uma opção válida.',
+    'boolean'        => 'Escolha sim ou não.',
+    'date'           => 'Informe uma data válida.',
+    'date_format'    => 'Use o formato :format.',
+    'email'          => 'Informe um e-mail válido.',
+    'enum'           => 'Escolha uma opção da lista.',
+    'exists'         => 'Escolha uma opção da lista.',
+    'file'           => 'Envie um arquivo.',
+    'in'             => 'Escolha uma opção da lista.',
+    'integer'        => 'Informe um número inteiro.',
+    'max'            => ['array' => 'São no máximo :max itens.', 'file' => 'O arquivo pode ter até :max KB.', 'numeric' => 'O máximo é :max.', 'string' => 'Use até :max letras.'],
+    'mimes'          => 'Este tipo de arquivo não é aceito.',
+    'min'            => ['array' => 'São no mínimo :min itens.', 'file' => 'O arquivo precisa ter ao menos :min KB.', 'numeric' => 'O mínimo é :min.', 'string' => 'Use ao menos :min letras.'],
+    'numeric'        => 'Informe um número.',
+    'required'       => 'Preencha este campo.',
+    'required_if'    => 'Preencha este campo.',
+    'string'         => 'Informe um texto.',
+    'unique'         => 'Este valor já está em uso.',
+    'uploaded'       => 'O arquivo não chegou. Ele pode ser maior que 20 MB.',
+    'attributes'     => [],
+];

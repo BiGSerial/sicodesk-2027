@@ -1,0 +1,176 @@
+// Chamado: lista, ficha, conversa, abertura, quadro e artigos. Cores pelos tokens `--ops-*` e tons semânticos do SICODE2.
+.ops-list {
+    .desk-code { color: var(--ops-accent-ink); font-weight: 800; white-space: nowrap; }
+    .desk-title { color: var(--ops-ink); display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .desk-title:hover { color: var(--ops-accent-ink); text-decoration: underline; }
+    .desk-meta { color: var(--ops-muted); font-size: .78rem; }
+    .desk-drag { color: var(--ops-faint); cursor: grab; }
+    .desk-card { background: var(--ops-surface); border: 1px solid var(--ops-line); border-radius: var(--ops-radius-lg); box-shadow: var(--ops-shadow-card); margin-bottom: 16px; padding: 18px; }
+    .desk-card-title { color: var(--ops-ink); font-size: .95rem; font-weight: 800; margin: 0 0 12px; }
+    .desk-text { overflow-wrap: anywhere; white-space: pre-line; }
+    .ops-tl-node i { line-height: 1; }
+}
+
+.desk-facts {
+    display: grid;
+    gap: 9px 12px;
+    grid-template-columns: auto 1fr;
+    margin: 0;
+
+    dt { color: #64748b; font-size: .8rem; font-weight: 600; }
+    dd { font-size: .86rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; text-align: right; }
+}
+
+.desk-clock {
+    background: #e2e8f0;
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+
+    > span { background: var(--k, #0f8a77); border-radius: 99px; display: block; height: 100%; width: calc(var(--pct) * 1%); }
+}
+
+// ---------- Conversa ----------
+.desk-msg {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    .desk-msg-box { background: #f4f7fb; border: 1px solid #dbe2ea; border-radius: 4px 14px 14px 14px; flex: 1; min-width: 0; padding: 12px 16px; }
+    .desk-msg-head { display: flex; flex-wrap: wrap; font-size: .8rem; gap: 4px 10px; margin-bottom: 4px; time { color: #64748b; margin-left: auto; } }
+
+    &.is-mine .desk-msg-box { background: #eef5f6; border-color: rgba(8, 145, 178, .25); }
+    &.is-internal .desk-msg-box { background: rgba(247, 210, 0, .18); border: 1px dashed #d9b400; }
+}
+
+.desk-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.desk-file {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    color: #212e3e;
+    display: inline-flex;
+    font-size: .78rem;
+    gap: 8px;
+    max-width: 260px;
+    overflow: hidden;
+    padding: 6px 10px;
+
+    img { border-radius: 6px; height: 44px; object-fit: cover; width: 60px; }
+    span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    &:hover { border-color: #0891b2; }
+}
+
+.desk-drop {
+    border-radius: 12px;
+    transition: box-shadow .15s;
+
+    &.is-over { box-shadow: 0 0 0 3px rgba(8, 145, 178, .4); }
+}
+
+.desk-drop-area {
+    background: #f4f7fb;
+    border: 2px dashed #b8c8d0;
+    border-radius: 12px;
+    color: #64748b;
+    cursor: pointer;
+    display: block;
+    font-size: .86rem;
+    padding: 16px;
+    text-align: center;
+
+    &:hover { border-color: #0891b2; }
+    &:focus-within { border-color: #0891b2; outline: 2px solid rgba(8, 145, 178, .4); }
+}
+
+// ---------- Escolha em cartões (impacto, dificuldade) ----------
+.desk-choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+.desk-choice {
+    background: #fff;
+    border: 1.5px solid #dbe2ea;
+    border-radius: 12px;
+    cursor: pointer;
+    display: block;
+    height: 100%;
+    padding: 12px 14px;
+
+    i { color: #0f766e; font-size: 1.2rem; }
+    strong { display: block; font-size: .88rem; }
+    small { color: #64748b; display: block; line-height: 1.35; }
+    &:hover { border-color: #0891b2; }
+}
+
+.btn-check:checked + .desk-choice { background: #e6f4f7; border-color: #0891b2; box-shadow: 0 0 0 2px rgba(8, 145, 178, .25); }
+.btn-check:focus-visible + .desk-choice { outline: 2px solid #0891b2; outline-offset: 2px; }
+
+// ---------- Quadro ----------
+.desk-board { display: grid; gap: 14px; grid-auto-columns: minmax(250px, 1fr); grid-auto-flow: column; overflow-x: auto; padding-bottom: 8px; }
+.desk-col { background: #eef2f6; border-radius: 14px; min-height: 300px; padding: 12px; }
+.desk-col-head { align-items: center; display: flex; font-size: .84rem; font-weight: 800; gap: 8px; margin-bottom: 10px; }
+.desk-col ul { list-style: none; margin: 0; min-height: 40px; padding: 0; }
+
+.desk-ticket {
+    background: #fff;
+    border: 1px solid #dbe2ea;
+    border-left: 4px solid var(--k, #94a3b8);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .06);
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    a { color: #0f172a; display: block; font-size: .86rem; font-weight: 700; margin: 3px 0 8px; }
+    a:hover { color: #0e6f86; }
+    &.is-late { border-left-color: #e32c2c; }
+}
+
+// ---------- Mapa de calor (módulo × causa) ----------
+.desk-heat { border-collapse: separate; border-spacing: 3px; font-size: .8rem; width: 100%;
+    th { color: #475569; font-weight: 700; padding: 4px 6px; }
+    thead th { font-size: .72rem; text-align: center; vertical-align: bottom; }
+    td { background: rgba(15, 118, 110, calc(var(--heat) * .9)); border-radius: 6px; font-weight: 800; height: 34px; min-width: 52px; text-align: center; }
+    td.is-zero { background: #f1f5f9; color: #94a3b8; font-weight: 400; }
+    td.is-dark { color: #fff; }
+}
+
+@media (max-width: 767px) {
+    .desk-msg .desk-avatar { display: none; }
+}
+
+// No celular a lista vira cartões: situação e prazo aparecem sem rolar de lado.
+@media (max-width: 767.98px) {
+    .ops-list .ops-table.desk-cards {
+        display: block;
+
+        colgroup,
+        thead { display: none; }
+
+        tbody { display: block; }
+
+        tr {
+            align-items: center;
+            border-bottom: 1px solid var(--ops-line);
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem .75rem;
+            padding: .85rem 1rem;
+        }
+
+        td {
+            border: 0;
+            padding: 0;
+            text-align: left;
+            width: auto;
+
+            &.is-left { flex: 1 0 100%; order: -1; }
+            &.is-drag { display: none; }
+
+            // A barra da situação cobriria o número; aqui a cor de fundo do cartão já diz o mesmo.
+            &:first-child,
+            &:nth-child(2) { border-left: 0 !important; box-shadow: none !important; }
+            &::before { display: none !important; }
+        }
+    }
+}

@@ -1,0 +1,271 @@
+// Tutorial de novidades (docs/TOURS.md): balão do driver.js na cara do sistema e o botão "?" do topo.
+
+.driver-popover.ops-tour {
+    background: var(--ops-surface);
+    border-radius: 14px;
+    box-shadow: var(--ops-tour-shadow);
+    color: var(--ops-ink);
+    font-family: var(--bs-body-font-family);
+    max-width: 340px;
+    min-width: 280px;
+    padding: 18px;
+
+    * { font-family: inherit; }
+
+    .driver-popover-title {
+        font-size: 1.02rem;
+        font-weight: 800;
+        padding-right: 22px;
+    }
+
+    .driver-popover-description {
+        color: var(--ops-muted);
+        font-size: .88rem;
+        line-height: 1.5;
+    }
+
+    .driver-popover-progress-text {
+        color: var(--ops-faint);
+        font-size: .76rem;
+        white-space: nowrap;
+    }
+
+    .ops-tour-rule {
+        background: var(--ops-tour-rule-bg);
+        border-radius: 8px;
+        color: var(--ops-tour-new-ink);
+        font-size: .82rem;
+        line-height: 1.45;
+        margin: 10px 0 0;
+        padding: 8px 10px;
+
+        &::before {
+            content: 'Atenção: ';
+            font-weight: 800;
+        }
+    }
+
+    .driver-popover-footer { margin-top: 16px; }
+
+    .driver-popover-navigation-btns {
+        align-items: center;
+        gap: 6px;
+    }
+
+    .driver-popover-navigation-btns button,
+    .ops-tour-skip {
+        background: transparent;
+        border: 1px solid var(--ops-line);
+        border-radius: 8px;
+        color: var(--ops-ink);
+        font-size: .8rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0;
+        padding: 6px 12px;
+        text-shadow: none;
+    }
+
+    .driver-popover-navigation-btns .ops-tour-skip {
+        border-color: transparent;
+        color: var(--ops-muted);
+        padding-inline: 6px;
+    }
+
+    .driver-popover-prev-btn.driver-popover-btn-disabled { display: none !important; }
+
+    .driver-popover-next-btn {
+        background: var(--ops-accent-gradient) !important;
+        border-color: transparent !important;
+        color: var(--ops-on-dark) !important;
+    }
+
+    button:focus-visible {
+        outline: 2px solid var(--ops-accent);
+        outline-offset: 2px;
+    }
+}
+
+// Simulação: abaixo do véu do tutorial (10000), acima da página e do menu.
+.tour-demo {
+    background: var(--ops-surface-app);
+    border-radius: 16px;
+    box-shadow: var(--ops-tour-shadow);
+    left: max(16px, min((100vw - 880px) / 2, 100vw - 1268px)); // no centro, ou mais à esquerda para o balão caber ao lado
+    max-height: 70vh;
+    max-width: 880px;
+    overflow: auto;
+    padding: 16px;
+    position: fixed;
+    top: 110px;
+    width: calc(100vw - 32px);
+    z-index: 9990;
+
+    &[hidden],
+    [hidden] { display: none !important; }
+}
+
+// Um véu só: o do tutorial já escurece o que está atrás do modal.
+.driver-active .modal-backdrop.show { opacity: 0; }
+
+// O mesmo para o modal: cede espaço à direita para o balão (posição calculada em resources/js/tours).
+@media (min-width: 1200px) {
+    .driver-active [data-tour-modal] .modal-dialog {
+        margin-left: max(16px, min((100vw - var(--bs-modal-width)) / 2, 100vw - var(--bs-modal-width) - 388px));
+    }
+}
+
+.driver-popover.ops-tour.is-beside {
+    left: var(--tour-left) !important;
+    right: auto !important;
+
+    .driver-popover-arrow { display: none; }
+}
+
+.tour-demo-flag {
+    color: var(--ops-accent-note-ink);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .82rem;
+    gap: 2px 6px;
+    margin-bottom: 12px;
+}
+
+.tour-help {
+    background: transparent;
+    border: 0;
+    color: var(--ops-on-dark);
+    font-size: 1.35rem;
+    line-height: 1;
+    padding: 6px;
+    position: relative;
+
+    &:hover,
+    &:focus-visible { color: var(--ops-eyebrow); }
+}
+
+.tour-help-dot {
+    background: var(--ops-tour-new);
+    border-radius: 50%;
+    height: 9px;
+    position: absolute;
+    right: 3px;
+    top: 4px;
+    width: 9px;
+
+    &[hidden] { display: none; }
+}
+
+// Lista de tutoriais da tela (abre pela direita).
+.tour-list.offcanvas {
+    background: var(--ops-surface-app);
+    border: 0;
+    color: var(--ops-ink);
+    width: min(380px, 100vw);
+    z-index: 1090; // acima do modal: a lista também abre de dentro dele
+}
+
+// "?" no cabeçalho do modal: no HTML vem por último, na tela antes do "fechar".
+.modal-header .tour-help {
+    margin-left: auto;
+    order: 1;
+}
+
+.modal-header:has(.tour-help) .btn-close {
+    margin-left: 0 !important;
+    order: 2;
+}
+
+.tour-list-head {
+    align-items: flex-start;
+    background: var(--ops-hero-bg);
+    color: var(--ops-on-dark);
+    gap: 12px;
+    padding: 18px;
+}
+
+.tour-list-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.tour-list-sub {
+    color: var(--ops-on-dark-muted);
+    font-size: .82rem;
+    margin: 4px 0 0;
+}
+
+.tour-list-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 18px;
+}
+
+.tour-card {
+    align-items: flex-start;
+    background: var(--ops-surface);
+    border: 1px solid var(--ops-line);
+    border-radius: 12px;
+    color: inherit;
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    text-align: left;
+
+    &[hidden] { display: none; }
+
+    &:hover,
+    &:focus-visible {
+        background: var(--ops-hover);
+        border-color: var(--ops-accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ops-accent);
+        outline-offset: 2px;
+    }
+}
+
+.tour-card-ico {
+    color: var(--ops-accent);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.tour-card-text {
+    display: flex;
+    flex-direction: column;
+    font-size: .86rem;
+    gap: 3px;
+
+    strong { font-size: .95rem; }
+    small { color: var(--ops-muted); }
+}
+
+.tour-topic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &[hidden] { display: none; }
+}
+
+.tour-topic-title {
+    font-size: .95rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.tour-new {
+    background: var(--ops-tour-new);
+    border-radius: 999px;
+    color: var(--ops-tour-new-ink);
+    font-size: .72rem;
+    font-weight: 800;
+    margin-left: auto;
+    padding: 2px 9px;
+
+    &[hidden] { display: none; }
+}

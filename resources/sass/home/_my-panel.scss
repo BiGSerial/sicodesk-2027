@@ -1,0 +1,1112 @@
+// "Meu painel": linguagem visual do Dashboard da Parceira (fundo com brilho suave, hero escuro em degradê, cartões-destaque coloridos
+// com mini-gráfico, painéis com cabeçalho em degradê). Reaproveita só os tokens do `.closure-dash`; o resto é daqui.
+// Cor sempre via variável: `--mp-*` (paleta da tela) ou `--dash-*` (padrão do Encerramento).
+
+.my-panel {
+    --mp-ink: #0f172a;
+    --mp-muted: #64748b;
+    --mp-line: #dbe2ea;
+    --mp-track: #e8eef3;
+    --mp-shadow: 0 16px 34px rgba(15, 23, 42, .08);
+    --mp-edge: 18px; // respiro entre o texto e a borda do card/tabela (cabeçalho, corpo, tabelas e gráficos)
+    // Mapa de calor: escala sequencial pelo VOLUME (1 = poucas OVs, 6 = muitas), amarelo claro → vermelho escuro.
+    --mp-heat-1: #fff7c2;
+    --mp-heat-2: #fee391;
+    --mp-heat-3: #fec44f;
+    --mp-heat-4: #fd8d3c;
+    --mp-heat-5: #e8452c;
+    --mp-heat-6: #a50f15;
+
+    background:
+        radial-gradient(circle at 8% 0, #e0f2fe 0, transparent 34%),
+        radial-gradient(circle at 92% 8%, #dcfce7 0, transparent 30%),
+        #f4f7fb;
+    border-radius: 16px;
+    padding: 16px;
+
+    // ---------- Hero ----------
+    .mp-hero {
+        align-items: center;
+        background: linear-gradient(120deg, #0f172a 0%, #0f766e 55%, #0891b2 100%);
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, .26);
+        color: #f8fafc;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        padding: 20px 24px;
+        position: relative;
+    }
+
+    .mp-eyebrow {
+        color: #67e8f9;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    .mp-hero-title {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: .01em;
+        margin: 2px 0 0;
+    }
+
+    .mp-hero-sub {
+        font-size: .92rem;
+        margin: 4px 0 0;
+        opacity: .86;
+    }
+
+    // ---------- Filtros ----------
+    .mp-filters {
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 12px;
+        box-shadow: var(--mp-shadow);
+        margin-bottom: 18px;
+        padding: 14px 16px;
+    }
+
+    .mp-period-note {
+        color: var(--mp-muted);
+        font-size: .78rem;
+        margin-top: 10px;
+        text-align: right;
+    }
+
+    .mp-presets {
+        background: #eef3f8;
+        border-radius: 999px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 3px;
+    }
+
+    .mp-preset {
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        color: var(--mp-muted);
+        font-size: .78rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        transition: background .15s, color .15s;
+
+        &:hover {
+            color: var(--mp-ink);
+        }
+
+        &.is-active {
+            background: linear-gradient(135deg, #0f766e, #0891b2);
+            box-shadow: 0 4px 10px rgba(8, 145, 178, .35);
+            color: #fff;
+        }
+    }
+
+    .mp-section-title {
+        color: var(--mp-ink);
+        font-size: .82rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        margin: 4px 2px 10px;
+        text-transform: uppercase;
+    }
+
+    // ---------- Cartões-destaque ----------
+    .mp-hero-card {
+        border-radius: 16px;
+        box-shadow: 0 18px 36px rgba(15, 23, 42, .22);
+        color: #fff;
+        height: 100%;
+        overflow: hidden;
+        padding: 18px 20px 10px;
+        position: relative;
+
+        &.tone-blue { background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%); }
+        &.tone-green { background: linear-gradient(135deg, #0f766e 0%, #22c55e 100%); }
+        &.tone-red { background: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%); }
+        &.tone-amber { background: linear-gradient(135deg, #92400e 0%, #f59e0b 100%); }
+    }
+
+    .mp-hero-card-label {
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        opacity: .92;
+        text-transform: uppercase;
+    }
+
+    .mp-hero-card-value {
+        font-size: 2.3rem;
+        font-weight: 850;
+        line-height: 1.1;
+        margin: 4px 0;
+    }
+
+    .mp-hero-card-note {
+        font-size: .8rem;
+        line-height: 1.3;
+        min-height: 2.1em;
+        opacity: .94;
+    }
+
+    .mp-hero-card-icon {
+        font-size: 2.8rem;
+        opacity: .22;
+        position: absolute;
+        right: 16px;
+        top: 12px;
+    }
+
+    .mp-spark {
+        display: block;
+        height: 62px;
+        margin-top: 8px;
+        width: 100%;
+    }
+
+    .mp-spark-area {
+        fill: rgba(255, 255, 255, .26);
+    }
+
+    .mp-spark-line {
+        fill: none;
+        stroke: #fff;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+    }
+
+    .mp-spark-labels {
+        display: flex;
+        font-size: .62rem;
+        justify-content: space-between;
+        opacity: .86;
+        padding: 3px 0 6px;
+    }
+
+    // ---------- Próximo passo ----------
+    .mp-next {
+        align-items: center;
+        background: linear-gradient(135deg, #fff 0%, #eff6ff 100%);
+        border: 1px solid #bfdbfe;
+        border-left: 6px solid #2563eb;
+        border-radius: 14px;
+        box-shadow: var(--mp-shadow);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        justify-content: space-between;
+        padding: 16px 20px;
+    }
+
+    .mp-chip {
+        background: rgba(37, 99, 235, .12);
+        border-radius: 999px;
+        color: #1d4ed8;
+        display: inline-block;
+        font-size: .66rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        padding: 3px 10px;
+        text-transform: uppercase;
+    }
+
+    .mp-next-title {
+        color: var(--mp-ink);
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin: 8px 0 4px;
+    }
+
+    .mp-next-meta {
+        color: var(--mp-muted);
+        font-size: .88rem;
+    }
+
+    // ---------- Painéis ----------
+    .mp-panel {
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 12px;
+        box-shadow: var(--mp-shadow);
+        overflow: hidden;
+    }
+
+    .mp-panel-head {
+        align-items: center;
+        background: linear-gradient(135deg, rgba(15, 118, 110, .09), rgba(8, 145, 178, .09));
+        border-bottom: 1px solid var(--mp-line);
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 14px var(--mp-edge);
+    }
+
+    .mp-panel-title {
+        color: var(--mp-ink);
+        font-size: 1rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .mp-panel-sub {
+        color: var(--mp-muted);
+        font-size: .78rem;
+    }
+
+    .mp-panel-body {
+        padding: 16px var(--mp-edge);
+    }
+
+    // Aviso contratual: destacado (faixa lateral + fundo âmbar) para o usuário não ignorar. Tom via `.tone-amber`.
+    .mp-legal-note {
+        background: var(--tone-soft);
+        border-left: 4px solid var(--k);
+        border-radius: 8px;
+        font-size: .84rem;
+        line-height: 1.5;
+        margin: 0 var(--mp-edge) 16px;
+        padding: 12px 14px;
+
+        p:last-child { margin-bottom: 0; }
+        p + p { margin-top: .6rem; }
+    }
+
+    .mp-legal-note-title {
+        align-items: center;
+        color: var(--tone);
+        display: flex;
+        font-size: .74rem;
+        font-weight: 800;
+        gap: 6px;
+        letter-spacing: .06em;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+    }
+
+    // Rede de segurança: lista de barras ou "Ver como tabela" soltas direto no painel não podem encostar na borda.
+    // O certo é envolver em `.mp-panel-body`; isto só evita que o erro vire texto colado no card.
+    .mp-panel > .mp-bars {
+        padding: 16px var(--mp-edge) 0;
+    }
+
+    .mp-panel > .mp-table-toggle {
+        margin: 0;
+        padding: 8px var(--mp-edge) 14px;
+    }
+
+    .mp-panel-foot {
+        border-top: 1px solid var(--mp-line);
+        padding: 10px;
+        text-align: center;
+    }
+
+    .mp-pill {
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 999px;
+        color: var(--mp-ink);
+        flex-shrink: 0;
+        font-size: .72rem;
+        font-weight: 800;
+        padding: 4px 11px;
+        white-space: nowrap;
+    }
+
+    // ---------- Tabelas ----------
+    .mp-table {
+        // Primeira e última coluna respeitam o mesmo respiro do card (o `table-sm` do Bootstrap deixa só 4px).
+        td:first-child,
+        th:first-child {
+            padding-left: var(--mp-edge);
+        }
+
+        td:last-child,
+        th:last-child {
+            padding-right: var(--mp-edge);
+        }
+
+        thead th {
+            background: #f1f5f9;
+            border-bottom: 2px solid var(--mp-line);
+            color: var(--mp-muted);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        td {
+            font-size: .86rem;
+        }
+    }
+
+    .mp-oldest {
+        min-width: 780px;
+    }
+
+    .mp-rank {
+        align-items: center;
+        background: linear-gradient(135deg, #0f766e, #0891b2);
+        border-radius: 50%;
+        color: #fff;
+        display: inline-flex;
+        font-size: .72rem;
+        font-weight: 800;
+        height: 24px;
+        justify-content: center;
+        width: 24px;
+    }
+
+    tr:first-child .mp-rank {
+        background: linear-gradient(135deg, #b91c1c, #ef4444);
+    }
+
+    a.mp-link {
+        color: var(--mp-ink);
+        font-weight: 800;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+    }
+
+    .mp-delta {
+        border-radius: 999px;
+        font-size: .76rem;
+        font-weight: 800;
+        padding: 2px 8px;
+
+        &.is-up { background: rgba(34, 197, 94, .16); color: #15803d; }
+        &.is-down { background: rgba(239, 68, 68, .14); color: #b91c1c; }
+    }
+
+    // Barra de idade: o degradê (verde → âmbar → vermelho) é fixo na faixa inteira; a barra só "revela" até o valor.
+    .mp-age {
+        align-items: center;
+        display: flex;
+        gap: 8px;
+    }
+
+    .mp-age-bar {
+        background: var(--mp-track);
+        border-radius: 5px;
+        flex: 0 0 110px;
+        height: 9px;
+        overflow: hidden;
+
+        span {
+            background: linear-gradient(90deg, #22c55e, #f59e0b 55%, #ef4444);
+            background-size: calc(10000% / var(--pct)) 100%;
+            border-radius: 5px;
+            display: block;
+            height: 100%;
+            width: calc(var(--pct) * 1%);
+        }
+    }
+
+    .mp-age-green .mp-age-bar span {
+        background: linear-gradient(90deg, #0f766e, #22c55e);
+        background-size: auto;
+    }
+
+    // ---------- Barras horizontais (CSS) ----------
+    .mp-bars {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mp-bar-row {
+        align-items: center;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: minmax(90px, 30%) 1fr minmax(52px, auto);
+        margin-bottom: 11px;
+    }
+
+    .mp-bar-label {
+        color: var(--mp-ink);
+        font-size: .85rem;
+        font-weight: 700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mp-bar-track {
+        background: var(--mp-track);
+        border-radius: 8px;
+        height: 16px;
+        position: relative;
+    }
+
+    .mp-bar-fill {
+        background: linear-gradient(90deg, var(--fill), var(--fill-2, var(--fill)));
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(15, 23, 42, .14);
+        display: block;
+        height: 100%;
+        min-width: 6px;
+        width: calc(var(--pct) * 1%);
+    }
+
+    .mp-bar-mark {
+        background: var(--mp-ink);
+        border-radius: 2px;
+        bottom: -3px;
+        left: calc(var(--pct) * 1%);
+        position: absolute;
+        top: -3px;
+        width: 3px;
+    }
+
+    .mp-bar-value {
+        color: var(--mp-ink);
+        font-size: .86rem;
+        font-weight: 800;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .mp-bar-fill,
+    .mp-dot,
+    .mp-flow-seg,
+    .mp-flow-step {
+        &.tone-violet { --fill: #6d28d9; --fill-2: #a78bfa; }
+        &.tone-blue { --fill: #1d4ed8; --fill-2: #38bdf8; }
+        &.tone-teal { --fill: #0f766e; --fill-2: #2dd4bf; }
+        &.tone-green { --fill: #15803d; --fill-2: #4ade80; }
+        &.tone-amber { --fill: #d97706; --fill-2: #fbbf24; }
+        &.tone-red { --fill: #b91c1c; --fill-2: #f87171; }
+        &.tone-muted { --fill: #64748b; --fill-2: #cbd5e1; }
+        &.tone-group-project { --fill: #1d4ed8; --fill-2: #60a5fa; }
+        &.tone-group-construction { --fill: #0f766e; --fill-2: #2dd4bf; }
+        &.tone-group-post { --fill: #7c3aed; --fill-2: #c4b5fd; }
+        &.tone-group-other { --fill: #64748b; --fill-2: #cbd5e1; }
+    }
+
+    // ---------- Fluxo por etapa (Qualidade › Visão geral) ----------
+    // Barra proporcional sem texto (a leitura fica nos cartões de etapa logo abaixo, todos da mesma largura).
+    .mp-flow-bar {
+        background: var(--mp-track);
+        border-radius: 999px;
+        display: flex;
+        gap: 3px;
+        height: 16px;
+        overflow: hidden;
+
+        &.is-thin {
+            height: 10px;
+        }
+    }
+
+    .mp-flow-seg {
+        background: linear-gradient(90deg, var(--fill), var(--fill-2, var(--fill)));
+        flex: var(--pct) 1 0;
+        min-width: 8px;
+        transition: filter .15s;
+
+        &:hover {
+            filter: brightness(1.1);
+        }
+    }
+
+    .mp-flow-steps {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        margin-top: 16px;
+    }
+
+    .mp-flow-step {
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 12px;
+        border-top: 4px solid var(--fill);
+        color: var(--mp-ink);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px 14px;
+        text-decoration: none;
+        transition: box-shadow .15s, transform .15s;
+
+        &:hover {
+            box-shadow: var(--mp-shadow);
+            color: var(--mp-ink);
+            transform: translateY(-1px);
+        }
+    }
+
+    .mp-flow-step-head {
+        align-items: center;
+        color: var(--mp-muted);
+        display: flex;
+        font-size: .8rem;
+        font-weight: 800;
+        gap: 7px;
+        letter-spacing: .02em;
+
+        .mp-dot {
+            background: linear-gradient(135deg, var(--fill), var(--fill-2, var(--fill)));
+        }
+    }
+
+    .mp-flow-step-value {
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .mp-flow-step-note {
+        color: var(--mp-muted);
+        font-size: .8rem;
+    }
+
+    // Por empresa: nome, total, barra proporcional fina e a contagem de cada etapa por extenso
+    .mp-company {
+        padding: 12px 0;
+
+        & + & {
+            border-top: 1px solid var(--mp-line);
+        }
+    }
+
+    .mp-company-head {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .mp-company-name {
+        color: var(--mp-ink);
+        font-size: .98rem;
+        font-weight: 800;
+    }
+
+    .mp-company-meta {
+        color: var(--mp-muted);
+        font-size: .84rem;
+    }
+
+    .mp-company-parts {
+        color: var(--mp-muted);
+        display: flex;
+        flex-wrap: wrap;
+        font-size: .84rem;
+        gap: 4px 18px;
+        margin-top: 8px;
+
+        span {
+            align-items: center;
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        strong {
+            color: var(--mp-ink);
+        }
+    }
+
+    // Aviso clicável no topo da tela (ex.: encerramento pendente). Tom via `.tone-amber`.
+    .mp-alert {
+        align-items: center;
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-left: 5px solid #d97706;
+        border-radius: 12px;
+        color: #78350f;
+        display: flex;
+        font-size: .9rem;
+        gap: 10px;
+        padding: 12px var(--mp-edge);
+        text-decoration: none;
+
+        i {
+            font-size: 1.4rem;
+        }
+
+        &:hover {
+            color: #78350f;
+            filter: brightness(.98);
+        }
+    }
+
+    .mp-legend {
+        color: var(--mp-muted);
+        display: flex;
+        flex-wrap: wrap;
+        font-size: .78rem;
+        gap: 4px 16px;
+        margin-top: 12px;
+
+        span {
+            align-items: center;
+            display: inline-flex;
+            gap: 6px;
+        }
+    }
+
+    .mp-dot {
+        background: linear-gradient(135deg, var(--fill), var(--fill-2, var(--fill)));
+        border-radius: 50%;
+        display: inline-block;
+        height: 11px;
+        width: 11px;
+    }
+
+    .mp-table-toggle {
+        margin-top: 8px;
+
+        summary {
+            color: #1d4ed8;
+            cursor: pointer;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+    }
+
+    // ---------- Gráficos ----------
+    .mp-chart-wrap {
+        position: relative;
+    }
+
+    .mp-chart {
+        height: 310px;
+        padding: 14px var(--mp-edge);
+        position: relative;
+    }
+
+    .mp-chart-donut {
+        height: 300px;
+    }
+
+    // Rankings por pessoa/empresa (barras horizontais): mais altura para caberem 10 nomes.
+    .mp-chart-tall {
+        height: 400px;
+    }
+
+    // Aviso sobre o gráfico vazio: os datasets continuam por baixo (o gráfico nunca é limpo).
+    .mp-chart-empty {
+        align-items: center;
+        background: rgba(255, 255, 255, .88);
+        color: var(--mp-muted);
+        display: flex;
+        font-weight: 700;
+        inset: 0;
+        justify-content: center;
+        pointer-events: none;
+        position: absolute;
+        text-align: center;
+
+        // Parte sem conexão: o aviso fica mais firme, com o motivo, e o gráfico fica desabilitado por baixo.
+        &.is-offline {
+            background: rgba(248, 250, 252, .94);
+            color: #b45309;
+            flex-direction: column;
+            gap: 4px;
+            padding: 0 var(--mp-edge);
+
+            i { font-size: 1.6rem; }
+            small { color: var(--mp-muted); font-weight: 600; }
+        }
+    }
+
+    // ---------- Status das conexões (painéis que dependem de bancos externos) ----------
+    .mp-conn {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .mp-conn-item {
+        align-items: center;
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 999px;
+        color: var(--mp-ink);
+        display: inline-flex;
+        font-size: .76rem;
+        font-weight: 700;
+        gap: 7px;
+        padding: 4px 12px;
+
+        small { color: var(--mp-muted); font-weight: 600; }
+
+        &.is-down { border-color: #fcd34d; background: #fffbeb; }
+    }
+
+    .mp-conn-dot {
+        background: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, .22);
+        height: 9px;
+        width: 9px;
+
+        .is-down > & { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, .25); }
+    }
+
+    // ---------- Indicadores analíticos (grade de números do período) ----------
+    .mp-stat-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 14px var(--mp-edge);
+
+        @media (max-width: 991px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 575px) { grid-template-columns: 1fr; }
+
+        // Quantidade variável de indicadores: tantas colunas quanto couberem.
+        &.is-fit { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    }
+
+    .mp-stat {
+        background: #fff;
+        border: 1px solid var(--mp-line);
+        border-radius: 10px;
+        padding: 10px 14px;
+
+        span { color: var(--mp-muted); display: block; font-size: .76rem; font-weight: 600; }
+        strong { color: var(--mp-ink); display: block; font-size: 1.2rem; font-weight: 800; line-height: 1.3; }
+        small { color: var(--mp-muted); display: block; font-size: .7rem; }
+
+        &.is-danger strong { color: #dc2626; }
+        &.is-warn strong { color: #b45309; }
+        &.is-good strong { color: #15803d; }
+    }
+
+    // Dica de interação logo abaixo do título do painel (ex.: "clique para filtrar").
+    .mp-click-hint { color: var(--mp-muted); font-size: .72rem; margin-top: 2px; }
+
+    // ---------- Atividade recente ----------
+    .mp-recent {
+        list-style: none;
+        margin: 0;
+        max-height: 340px;
+        overflow-y: auto;
+        padding: 4px 18px;
+
+        li {
+            border-bottom: 1px solid var(--mp-line);
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+    }
+
+    .mp-recent-time {
+        background: #eef3f8;
+        border-radius: 8px;
+        color: var(--mp-muted);
+        flex: 0 0 auto;
+        font-size: .72rem;
+        font-weight: 800;
+        height: fit-content;
+        padding: 3px 8px;
+    }
+
+    .mp-recent-text {
+        display: flex;
+        flex-direction: column;
+        font-size: .82rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .mp-recent-empty {
+        color: var(--mp-muted);
+        justify-content: center;
+        padding: 32px 0;
+    }
+
+    @media (max-width: 575.98px) {
+        padding: 10px;
+
+        .mp-hero-card-value {
+            font-size: 2rem;
+        }
+
+        .mp-bar-row {
+            grid-template-columns: 1fr minmax(52px, auto);
+
+            .mp-bar-track {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+        }
+    }
+
+    // ---------- Mapa de calor (linhas × faixas; ex.: Status das OVs) ----------
+    // Cada célula é um botão: cor e intensidade pelo volume de OVs (`.heat-1` a `.heat-6`, nível calculado no PHP em escala log).
+    // Número escuro em célula clara e branco em célula forte (`.is-strong`). Célula escolhida ganha contorno (`.is-active`).
+    .mp-heat-wrap {
+        overflow-x: auto;
+        padding: 6px var(--mp-edge) 4px;
+    }
+
+    .mp-heat {
+        border-collapse: separate;
+        border-spacing: 4px;
+        min-width: 920px;
+        table-layout: fixed;
+        width: 100%;
+
+        th {
+            color: var(--mp-muted);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .05em;
+            text-align: center;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        thead th { padding: 4px 2px 6px; }
+        tfoot th,
+        tfoot td { padding-top: 6px; }
+
+        .mp-heat-corner { text-align: left; }
+    }
+
+    .mp-heat-cell {
+        align-items: center;
+        background: var(--mp-heat-1);
+        border: 0;
+        border-radius: 8px;
+        color: var(--mp-ink);
+        display: flex;
+        font-size: .86rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        justify-content: center;
+        min-height: 40px;
+        padding: 4px 6px;
+        transition: box-shadow .12s, transform .12s;
+        width: 100%;
+
+        &.heat-2 { background: var(--mp-heat-2); }
+        &.heat-3 { background: var(--mp-heat-3); }
+        &.heat-4 { background: var(--mp-heat-4); }
+        &.heat-5 { background: var(--mp-heat-5); color: #fff; }
+        &.heat-6 { background: var(--mp-heat-6); color: #fff; }
+
+        &.is-empty {
+            background: transparent;
+            border: 1px dashed var(--mp-line);
+            color: var(--mp-muted);
+            font-weight: 600;
+        }
+
+        &.is-total {
+            background: #f1f5f9;
+            color: var(--mp-ink);
+        }
+
+        &:hover:not(:disabled),
+        &:focus-visible {
+            box-shadow: 0 0 0 2px var(--mp-ink);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        &.is-active {
+            box-shadow: 0 0 0 3px var(--mp-ink), 0 6px 14px rgba(15, 23, 42, .25);
+        }
+
+        &:disabled { cursor: default; }
+    }
+
+    // Legenda da escala de volume: quadradinhos na mesma cor das células.
+    .mp-heat-swatch {
+        border-radius: 3px;
+        display: inline-block;
+        height: 12px;
+        width: 18px;
+
+        &.heat-1 { background: var(--mp-heat-1); box-shadow: inset 0 0 0 1px var(--mp-line); }
+        &.heat-2 { background: var(--mp-heat-2); }
+        &.heat-3 { background: var(--mp-heat-3); }
+        &.heat-4 { background: var(--mp-heat-4); }
+        &.heat-5 { background: var(--mp-heat-5); }
+        &.heat-6 { background: var(--mp-heat-6); }
+    }
+
+    // Cabeçalho da linha (status): código, nome e a OV mais antiga; também é botão (escolhe a linha inteira).
+    .mp-heat-row-head {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 8px;
+        display: flex;
+        gap: 8px;
+        padding: 4px 6px;
+        text-align: left;
+        width: 100%;
+
+        &:hover,
+        &:focus-visible {
+            background: #f1f5f9;
+            outline: none;
+        }
+
+        &.is-active { box-shadow: 0 0 0 2px var(--mp-ink); }
+    }
+
+    .mp-heat-code {
+        background: var(--mp-ink);
+        border-radius: 6px;
+        color: #fff;
+        flex: 0 0 auto;
+        font-size: .74rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        min-width: 34px;
+        padding: 3px 6px;
+        text-align: center;
+    }
+
+    .mp-heat-name {
+        color: var(--mp-ink);
+        display: block;
+        font-size: .82rem;
+        font-weight: 700;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mp-heat-sub {
+        color: var(--mp-muted);
+        display: block;
+        font-size: .7rem;
+        font-weight: 600;
+    }
+
+    .mp-heat-fast {
+        color: #b45309;
+        font-weight: 800;
+    }
+
+    // Pílula do cartão-destaque clicável (filtra a lista por zona): o cartão inteiro vira botão, sem mudar o desenho.
+    .mp-card-button {
+        background: transparent;
+        border: 0;
+        border-radius: 16px;
+        display: block;
+        height: 100%;
+        padding: 0;
+        text-align: left;
+        width: 100%;
+
+        &:focus-visible { box-shadow: 0 0 0 3px var(--mp-ink); outline: none; }
+        &.is-active .mp-hero-card { box-shadow: 0 0 0 3px var(--mp-ink), 0 18px 36px rgba(15, 23, 42, .22); }
+    }
+
+    // ---------- Esqueleto (Painel da equipe) ----------
+    // Mesma grade da tela enquanto os dados carregam; no recarregamento por filtro fica por cima do conteúdo (os gráficos não são tocados).
+    .tp-body {
+        position: relative;
+    }
+
+    .tp-skeleton {
+        display: block;
+    }
+
+    .tp-body > .tp-skeleton-overlay {
+        background: rgba(244, 247, 249, .96);
+        border-radius: 16px;
+        inset: 0;
+        overflow: hidden;
+        padding: 4px 0;
+        position: absolute;
+        z-index: 5;
+    }
+
+    .tp-skel {
+        animation: tp-shimmer 1.4s ease-in-out infinite;
+        background: linear-gradient(90deg, var(--mp-track) 25%, #f5f8fa 50%, var(--mp-track) 75%);
+        background-size: 200% 100%;
+        border-radius: 12px;
+    }
+
+    .tp-skel-title {
+        animation: tp-shimmer 1.4s ease-in-out infinite;
+        background: linear-gradient(90deg, var(--mp-track) 25%, #f5f8fa 50%, var(--mp-track) 75%);
+        background-size: 200% 100%;
+        border-radius: 6px;
+        height: 14px;
+        margin: 20px 0 14px;
+        width: 160px;
+    }
+
+    .tp-skel-hero { height: 224px; border-radius: 16px; }
+    .tp-skel-next { height: 116px; border-radius: 16px; }
+    .tp-skel-chart { height: 360px; border-radius: 16px; }
+
+    .tp-skel-head {
+        border-bottom: 1px solid var(--mp-line);
+        padding: 18px 20px;
+    }
+
+    .tp-skel-row {
+        align-items: center;
+        border-bottom: 1px solid var(--mp-line);
+        display: flex;
+        gap: 18px;
+        padding: 14px 20px;
+
+        &:last-child { border-bottom: 0; }
+    }
+
+    .tp-skel-line {
+        border-radius: 6px;
+        display: block;
+        height: 12px;
+    }
+
+    .tp-skel-dot {
+        border-radius: 50%;
+        flex: 0 0 24px;
+        height: 24px;
+    }
+
+    .tp-skel-line.w-10 { width: 10%; }
+    .tp-skel-line.w-20 { width: 20%; }
+    .tp-skel-line.w-40 { width: 40%; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tp-skel,
+        .tp-skel-title {
+            animation: none;
+        }
+    }
+}
+
+@keyframes tp-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}

@@ -1,0 +1,842 @@
+// Popups/modais do Encerramento (.cpop).
+
+.closure-dash .cpop-overlay {
+    align-items: center;
+    background: rgba(16, 32, 51, .6);
+    backdrop-filter: blur(2px);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 16px;
+    position: fixed;
+    z-index: 2000;
+}
+
+.closure-dash .cpop {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(16, 32, 51, .4);
+    color: var(--dash-ink, #102033);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+    width: 100%;
+}
+
+.closure-dash .cpop-head {
+    align-items: flex-start;
+    display: flex;
+    gap: 14px;
+    padding: 20px 22px 14px;
+}
+
+.closure-dash .cpop-icon {
+    align-items: center;
+    background: color-mix(in srgb, var(--tone, #155f67) 12%, #fff);
+    border-radius: 12px;
+    color: var(--tone, #155f67);
+    display: inline-flex;
+    flex: none;
+    font-size: 1.35rem;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+}
+
+.closure-dash .cpop-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.closure-dash .cpop-sub {
+    color: #64748b;
+    font-size: .84rem;
+    margin-top: 2px;
+}
+
+.closure-dash .cpop-close {
+    background: none;
+    border: 0;
+    color: #94a3b8;
+    font-size: 1.3rem;
+    line-height: 1;
+    margin-left: auto;
+    padding: 2px;
+}
+
+.closure-dash .cpop-close:hover {
+    color: var(--dash-ink, #102033);
+}
+
+.closure-dash .cpop-body {
+    overflow-y: auto;
+    padding: 4px 22px 20px;
+}
+
+.closure-dash .cpop-foot {
+    background: #f8fafc;
+    border-top: 1px solid #e8edf2;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 14px 22px;
+}
+
+.closure-dash .cpop-meta {
+    background: #f8fafc;
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    display: grid;
+    gap: 10px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 16px;
+    padding: 12px 14px;
+}
+
+.closure-dash .cpop-meta dt {
+    color: #64748b;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-meta dd {
+    font-size: .92rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.closure-dash .cpop-label {
+    color: #475569;
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.closure-dash .cpop-hint {
+    background: color-mix(in srgb, var(--tone, #155f67) 8%, #fff);
+    border-left: 3px solid var(--tone, #155f67);
+    border-radius: 6px;
+    font-size: .84rem;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+}
+
+.closure-dash .cpop-ops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.closure-dash .cpop-ops li {
+    align-items: center;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    gap: 12px;
+    padding: 10px 2px;
+}
+
+.closure-dash .cpop-ops li:last-child {
+    border-bottom: 0;
+}
+
+.closure-dash .cpop-op-code {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    min-width: 44px;
+}
+
+.closure-dash .cpop-op-desc {
+    color: #475569;
+    flex: 1;
+    font-size: .85rem;
+    min-width: 0;
+}
+
+.closure-dash .cpop.cpop-wide {
+    max-width: 620px;
+}
+
+.closure-dash .cpop-op-date {
+    color: var(--dash-ink, #102033);
+    font-size: .84rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    min-width: 84px;
+    text-align: right;
+}
+
+.closure-dash .cpop-op-date small {
+    color: #64748b;
+    display: block;
+    font-size: .66rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-progress {
+    background: #e5eaf0;
+    border-radius: 99px;
+    height: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.closure-dash .cpop-progress span {
+    background: var(--dash-green, #0f8a77);
+    display: block;
+    height: 100%;
+}
+
+.closure-dash .cpop-section-title {
+    border-bottom: 1px solid #e8edf2;
+    color: #0d3b3f;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-num {
+    align-items: center;
+    background: #e8f0ff;
+    border-radius: 50%;
+    color: #263cc8;
+    display: inline-flex;
+    flex: none;
+    font-size: .75rem;
+    font-weight: 800;
+    height: 26px;
+    justify-content: center;
+    margin-top: 4px;
+    width: 26px;
+}
+
+// Largura do modal por classe (no lugar de style="max-width").
+.closure-dash .cpop.cpop-md {
+    max-width: 560px;
+}
+
+// Revisão de informe parcial (Engenharia): modal Bootstrap com a anatomia .cpop — hero, indicadores, seções e barra de decisão.
+.closure-dash .cpop.cpop-review {
+    border: 0;
+    max-height: 92vh;
+}
+
+.closure-dash .cpop-hero {
+    align-items: flex-start;
+    background: linear-gradient(120deg, #0f172a 0%, #0f766e 58%, #0891b2 100%);
+    color: #f8fafc;
+    display: flex;
+    gap: 14px;
+    padding: 20px 24px 18px;
+}
+
+.closure-dash .cpop-hero-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.closure-dash .cpop-hero-eyebrow {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    opacity: .75;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-hero-title {
+    font-size: 1.55rem;
+    font-weight: 850;
+    line-height: 1.2;
+    margin: 4px 0 0;
+}
+
+.closure-dash .cpop-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .86rem;
+    gap: 4px 16px;
+    margin-top: 8px;
+    opacity: .92;
+}
+
+.closure-dash .cpop-hero-meta i {
+    margin-right: 4px;
+    opacity: .8;
+}
+
+.closure-dash .cpop-hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.closure-dash .cpop-chip {
+    background: rgba(255, 255, 255, .16);
+    border-radius: 99px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    padding: 3px 11px;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-close.cpop-close-light {
+    color: rgba(255, 255, 255, .8);
+}
+
+.closure-dash .cpop-close.cpop-close-light:hover {
+    color: #fff;
+}
+
+.closure-dash .cpop-review .cpop-body {
+    background: #f4f7fb;
+    padding: 18px 24px 8px;
+}
+
+.closure-dash .cpop-kpis {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 14px;
+}
+
+.closure-dash .cpop-kpi {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--dash-line);
+    border-left: 4px solid var(--k);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 32, 51, .05);
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+
+    > i {
+        align-items: center;
+        background: var(--tone-soft);
+        border-radius: 10px;
+        color: var(--tone);
+        display: inline-flex;
+        flex: none;
+        font-size: 1.25rem;
+        height: 40px;
+        justify-content: center;
+        width: 40px;
+    }
+
+    small {
+        color: var(--dash-muted);
+        display: block;
+        font-size: .66rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    strong {
+        color: var(--dash-ink);
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 850;
+        line-height: 1.2;
+    }
+
+    span {
+        color: var(--dash-muted);
+        display: block;
+        font-size: .72rem;
+    }
+}
+
+.closure-dash .cpop-alert {
+    align-items: flex-start;
+    background: var(--tone-soft);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, #fff);
+    border-radius: 12px;
+    color: var(--dash-ink);
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+
+    > i {
+        color: var(--tone);
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+
+    strong,
+    span {
+        display: block;
+    }
+
+    span {
+        color: #475569;
+        font-size: .84rem;
+    }
+}
+
+.closure-dash .cpop-section {
+    background: #fff;
+    border: 1px solid var(--dash-line);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(16, 32, 51, .05);
+    margin-bottom: 14px;
+    padding: 14px 16px;
+}
+
+.closure-dash .cpop-section-title {
+    align-items: center;
+    color: var(--dash-ink);
+    display: flex;
+    font-size: .78rem;
+    font-weight: 850;
+    gap: 8px;
+    letter-spacing: .07em;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+
+    i {
+        color: var(--dash-teal);
+        font-size: 1.05rem;
+    }
+}
+
+.closure-dash .cpop-count {
+    background: #e8f0ff;
+    border-radius: 99px;
+    color: #263cc8;
+    font-size: .68rem;
+    margin-left: auto;
+    padding: 2px 9px;
+}
+
+.closure-dash .cpop-facts {
+    display: grid;
+    gap: 12px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+
+    dt {
+        color: var(--dash-muted);
+        font-size: .66rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    dd {
+        font-size: .9rem;
+        font-weight: 700;
+        margin: 1px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .cpop-facts-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.closure-dash .cpop-table {
+    th {
+        background: #f4f7f9;
+        color: var(--dash-muted);
+        font-size: .68rem;
+        font-weight: 800;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    td {
+        font-size: .86rem;
+    }
+}
+
+.closure-dash .cpop-muted {
+    color: var(--dash-muted);
+    font-size: .78rem;
+}
+
+.closure-dash .cpop-cover {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.closure-dash .cpop-cover-bar {
+    background: #e8eef3;
+    border-radius: 6px;
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+
+    span {
+        background: var(--tone);
+        border-radius: 6px;
+        display: block;
+        height: 100%;
+        width: calc(var(--pct) * 1%);
+    }
+}
+
+.closure-dash .cpop-cover small {
+    color: var(--dash-muted);
+    font-size: .72rem;
+    white-space: nowrap;
+}
+
+.closure-dash .cpop-decision {
+    background: linear-gradient(180deg, #ecfdf5 0%, #f0fdfa 100%);
+    border-top: 3px solid #0f8a77;
+    box-shadow: 0 -10px 24px rgba(15, 138, 119, .14);
+    padding: 16px 24px 18px;
+}
+
+.closure-dash .cpop-decision-head {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.closure-dash .cpop-decision-icon {
+    align-items: center;
+    background: #0f8a77;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(15, 138, 119, .35);
+    color: #fff;
+    display: inline-flex;
+    flex: none;
+    font-size: 1.3rem;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+
+.closure-dash .cpop-decision-title {
+    color: var(--dash-ink);
+    font-size: 1rem;
+    font-weight: 850;
+    margin: 0;
+}
+
+.closure-dash .cpop-required {
+    background: #fee2e2;
+    border-radius: 99px;
+    color: #b91c1c;
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    margin-left: 8px;
+    padding: 2px 9px;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.closure-dash .cpop-decision-hint {
+    color: #475569;
+    font-size: .8rem;
+    margin: 2px 0 0;
+}
+
+.closure-dash .cpop-decision-body {
+    align-items: stretch;
+    display: flex;
+    gap: 14px;
+}
+
+.closure-dash .cpop-decision-text {
+    background: #fff;
+    border: 2px solid #99d5c9;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 138, 119, .08);
+    flex: 1;
+    font-size: .95rem;
+    min-height: 84px;
+    padding: 10px 14px;
+    resize: vertical;
+
+    &:focus {
+        border-color: #0f8a77;
+        box-shadow: 0 0 0 4px rgba(15, 138, 119, .18);
+    }
+}
+
+// Evidências opcionais da decisão do engenheiro (entre o parecer e os botões): área de soltar/clicar + lista dos escolhidos.
+.closure-dash .cpop-evidence {
+    display: flex;
+    flex: 0 0 300px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.closure-dash .cpop-evidence-head {
+    align-items: center;
+    color: #0b5f52;
+    display: flex;
+    font-size: .8rem;
+    font-weight: 700;
+    gap: 6px;
+    justify-content: space-between;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.closure-dash .cpop-evidence-tag {
+    background: #e6f4f1;
+    border-radius: 999px;
+    color: #0f8a77;
+    font-size: .68rem;
+    padding: 2px 8px;
+    text-transform: none;
+}
+
+.closure-dash .cpop-dropzone {
+    align-items: center;
+    background: #fff;
+    border: 2px dashed #99d5c9;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-height: 84px;
+    padding: 10px 14px;
+    position: relative;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+
+    input[type="file"] {
+        cursor: pointer;
+        inset: 0;
+        opacity: 0;
+        position: absolute;
+        width: 100%;
+    }
+
+    &:hover,
+    &.is-over,
+    &:focus-within {
+        background: #f0faf7;
+        border-color: #0f8a77;
+        box-shadow: 0 0 0 4px rgba(15, 138, 119, .12);
+    }
+
+    &.is-over .cpop-dropzone-icon { transform: translateY(-2px) scale(1.06); }
+
+    &.is-compact {
+        flex: none;
+        min-height: 0;
+        padding: 6px 12px;
+
+        .cpop-dropzone-icon { font-size: 1.1rem; height: 30px; width: 30px; }
+    }
+}
+
+.closure-dash .cpop-dropzone-icon {
+    align-items: center;
+    background: #e6f4f1;
+    border-radius: 50%;
+    color: #0f8a77;
+    display: inline-flex;
+    flex: none;
+    font-size: 1.45rem;
+    height: 44px;
+    justify-content: center;
+    transition: transform .15s;
+    width: 44px;
+}
+
+.closure-dash .cpop-dropzone-text {
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    font-size: .86rem;
+    line-height: 1.3;
+    min-width: 0;
+
+    strong { color: #0b5f52; }
+    u { color: #0f8a77; text-underline-offset: 2px; }
+    small { color: #64748b; font-size: .74rem; margin-top: 2px; }
+}
+
+.closure-dash .cpop-evidence-error {
+    color: #b42318;
+    font-size: .78rem;
+}
+
+.closure-dash .cpop-evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    max-height: 104px;
+    overflow-y: auto;
+    padding: 0;
+
+    li {
+        align-items: center;
+        background: #fff;
+        border: 1px solid #d5ece7;
+        border-radius: 8px;
+        display: flex;
+        font-size: .8rem;
+        gap: 8px;
+        padding: 4px 6px 4px 10px;
+    }
+
+    small { color: #64748b; flex: none; }
+
+    button {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+        color: #94a3b8;
+        display: inline-flex;
+        flex: none;
+        height: 24px;
+        justify-content: center;
+        width: 24px;
+
+        &:hover { background: #fdecea; color: #b42318; }
+    }
+}
+
+.closure-dash .cpop-evidence-icon {
+    color: #0f8a77;
+    flex: none;
+    font-size: 1rem;
+}
+
+.closure-dash .cpop-evidence-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.closure-dash .cpop-evidence-foot {
+    color: #0f8a77;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.closure-dash .cpop-decision-actions {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: stretch;
+    min-width: 190px;
+}
+
+.closure-dash .cpop-decision-actions .btn {
+    align-items: center;
+    display: inline-flex;
+    flex: 1;
+    font-size: .9rem;
+    gap: 6px;
+    justify-content: center;
+    padding: 8px 16px;
+}
+
+.closure-dash .cpop-hero-steps {
+    margin-top: 14px;
+    max-width: 460px;
+}
+
+@media (max-width: 991px) {
+    .closure-dash .cpop-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .closure-dash .cpop-decision-body {
+        flex-direction: column;
+    }
+
+    .closure-dash .cpop-evidence {
+        flex-basis: auto;
+    }
+
+    .closure-dash .cpop-decision-actions {
+        flex-direction: row;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .closure-dash .cpop-kpis,
+    .closure-dash .cpop-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Observação da empreiteira: destaque em citação (âmbar quando há texto, neutro quando vazia).
+.closure-dash .cpop-callout {
+    background: var(--tone-soft);
+    border: 1px solid color-mix(in srgb, var(--tone) 28%, #fff);
+    border-left: 5px solid var(--k);
+    border-radius: 12px;
+    margin-top: 16px;
+    padding: 12px 16px;
+}
+
+.closure-dash .cpop-callout-head {
+    align-items: center;
+    color: var(--tone);
+    display: flex;
+    font-size: .72rem;
+    font-weight: 850;
+    gap: 8px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+
+    i {
+        font-size: 1.2rem;
+    }
+
+    em {
+        background: rgba(255, 255, 255, .7);
+        border-radius: 99px;
+        color: var(--dash-ink);
+        font-size: .66rem;
+        font-style: normal;
+        margin-left: auto;
+        padding: 2px 10px;
+    }
+}
+
+.closure-dash .cpop-callout-text {
+    color: var(--dash-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 8px 0 0;
+    white-space: pre-line;
+}
+
+.closure-dash .cpop-callout.tone-muted .cpop-callout-text {
+    color: var(--dash-muted);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.closure-dash .cpop-callout-by {
+    color: var(--dash-muted);
+    font-size: .74rem;
+    margin-top: 8px;
+}

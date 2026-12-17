@@ -1,0 +1,151 @@
+// Tabelas (padrão único com colgroup + zebra) e células de Ordem.
+
+.closure-dash .table-card {
+    overflow: hidden;
+}
+
+.closure-dash .table-card .table {
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+.closure-dash .table-card thead th {
+    background: #102033;
+    color: #fff;
+    font-size: .78rem;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.closure-dash .table-card td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.closure-dash .group-row td {
+    background: var(--dash-soft, #f4f7f9);
+    border-top: 2px solid var(--dash-line);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.closure-dash .dash-table thead th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+}
+
+.closure-dash .dash-table tbody tr:nth-child(even) > td {
+    background-color: #f8fafb;
+}
+
+.closure-dash .dash-table tbody tr:hover > td {
+    background-color: #eef5f6;
+}
+
+.closure-dash .dash-table tbody tr.is-selected > td {
+    background-color: rgba(21, 95, 103, .1);
+    box-shadow: inset 3px 0 0 var(--dash-teal);
+}
+
+.closure-dash .dash-table tbody tr.is-selected > td:not(:first-child) {
+    box-shadow: none;
+}
+
+.closure-dash .dash-table td.cell-visible {
+    overflow: visible;
+}
+
+.closure-dash .ord-main {
+    color: var(--dash-ink);
+    font-size: .95rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.closure-dash .ord-sub {
+    color: var(--dash-muted);
+    font-size: .76rem;
+}
+
+.closure-dash .avatar-sm {
+    align-items: center;
+    background: #e2ecef;
+    border-radius: 50%;
+    color: #155f67;
+    display: inline-flex;
+    flex: none;
+    font-size: .7rem;
+    font-weight: 800;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+// Data em destaque nas tabelas (.date-tile): dia grande, mês e ano em faixa, hora abaixo.
+.closure-dash .date-tile {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #c7d7f5;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(38, 60, 200, .12);
+    display: inline-grid;
+    grid-template-areas:
+        'day month'
+        'day year';
+    grid-template-columns: auto auto;
+    column-gap: 8px;
+    overflow: hidden;
+    padding: 4px 10px 4px 0;
+}
+
+.closure-dash .date-tile-day {
+    align-self: stretch;
+    align-items: center;
+    background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    color: #fff;
+    display: flex;
+    font-size: 1.25rem;
+    font-weight: 850;
+    grid-area: day;
+    justify-content: center;
+    line-height: 1;
+    margin: -4px 0;
+    min-width: 40px;
+    padding: 0 6px;
+}
+
+.closure-dash .date-tile-month {
+    color: #1d4ed8;
+    font-size: .74rem;
+    font-weight: 850;
+    grid-area: month;
+    letter-spacing: .08em;
+    line-height: 1.1;
+}
+
+.closure-dash .date-tile-year {
+    color: var(--dash-muted, #64748b);
+    font-size: .7rem;
+    font-weight: 700;
+    grid-area: year;
+    line-height: 1.1;
+}
+
+.closure-dash .date-tile-time {
+    color: var(--dash-muted, #64748b);
+    font-size: .72rem;
+    font-weight: 700;
+    margin-top: 4px;
+
+    i {
+        margin-right: 2px;
+    }
+}

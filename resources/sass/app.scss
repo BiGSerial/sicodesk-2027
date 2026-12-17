@@ -1,0 +1,22 @@
+// SICODESK. Cores, listas, painéis, modais e menu vêm da branch develop do SICODE2; o que é só daqui fica em desk/.
+@import url('https://fonts.bunny.net/css?family=Mulish:300,400,500,600,700,800');
+@import 'variables';
+@import 'count-pill';
+@import 'bootstrap/scss/bootstrap';
+@import 'remixicon/fonts/remixicon.css';
+@import 'sweetalert2/dist/sweetalert2.css';
+@import 'scrollbars';
+
+@import 'closure/closure';
+@import 'home/my-panel';
+@import 'ops/tokens';
+@import 'ops/ops';
+@import 'ops/modal';
+@import 'ops/timeline';
+@import 'ops/tour';
+@import 'ops/pending-alert';
+@import 'nav/sidebar';
+
+@import 'desk/layout';
+@import 'desk/tickets';
+@import 'desk/experience';
